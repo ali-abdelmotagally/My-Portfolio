@@ -25,7 +25,7 @@ window.addEventListener("resize", () => {
  
  
 
- const items = document.querySelectorAll('.acc-item');
+const items = document.querySelectorAll('.acc-item');
 const skills = document.querySelector('#skills');
 
 items.forEach(item => {
@@ -49,3 +49,4 @@ items.forEach(item => {
         }
     });
 });
+
