@@ -1,3 +1,4 @@
+
 const nav = document.querySelector(".nav");
 const menuBtn = document.querySelector(".menu-btn");
  
@@ -50,3 +51,19 @@ items.forEach(item => {
     });
 });
 
+// smooth scrolling with lenis
+const lenis = new Lenis({
+    lerp: 0.08,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    anchors: {
+        offset: -100,
+    },
+});
+
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+
+requestAnimationFrame(raf);
