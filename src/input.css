@@ -1,0 +1,270 @@
+/* =========================================================
+   Tailwind v4 entry file
+   Build:  npm run build      (writes output.css, minified)
+   Watch:  npm run dev        (rebuilds on every save)
+   ========================================================= */
+
+/* Theme + utilities only, no Preflight (Tailwind's CSS reset).
+   Your original site relied on the browser's default styles
+   (h1/h2 bold, list margins, button padding...). Skipping
+   Preflight keeps those defaults, so the page looks the same. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../index.html";
+
+/* Your breakpoint was max-width: 768px. Tailwind's built-in max-md
+   stops at 767px, so this custom variant keeps your exact cut-off. */
+@custom-variant mobile (@media (max-width: 768px));
+
+/* Tailwind's default hover: only fires on devices that can hover.
+   Your CSS applied :hover everywhere, so keep that behaviour. */
+@custom-variant hover (&:hover);
+
+/* ---------- Design tokens -> utility classes ----------
+   --color-main      -> text-main, bg-main, border-main ...
+   --font-heading    -> font-heading
+   --ease-io         -> ease-io                            */
+@theme {
+    --color-main: #f1f1f1;
+    --color-hover: #f5f5dc;
+    --color-dark: #121212;
+    --color-accent: #3b3226;
+    --color-accent-bg: #eadfc8;
+
+    --font-heading: "Cinzel", serif;
+    --font-text: "Montserrat", sans-serif;
+
+    --ease-io: ease-in-out;
+}
+
+/* ---------- Layout variables (they change on mobile) ----------
+   Used in classes like w-(--content-width) */
+:root {
+    --card-padding: clamp(1rem, 3vw, 2rem);
+    --nav-height: 60px;
+    --content-width: min(65%, 85rem);
+    --section-gap: 4rem;
+    --project-width: clamp(19rem, 34vw, 30rem);
+    --project-height: clamp(25rem, 58vh, 38rem);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --content-width: 90%;
+        --section-gap: 2.5rem;
+        --project-width: 82vw;
+        --project-height: 31rem;
+    }
+}
+
+/* ---------- Custom utilities (too long to read inline) ---------- */
+@utility bg-page {
+    background: radial-gradient(
+        ellipse 80% 100% at 20% 50%,
+        #b8ad97 0%,
+        #766e5d 5%,
+        #514c42 15%,
+        #333333 28%,
+        #22211f 45%,
+        #171615 70%,
+        #121212 100%
+    );
+}
+
+@utility min-h-hero {
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
+}
+
+@utility mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+
+/* =========================================================
+   Projects carousel: native CSS carousel features
+   (::scroll-button, ::scroll-marker, anchor positioning).
+   Tailwind has no utilities for these yet, so they stay as CSS.
+   ========================================================= */
+#projects {
+    anchor-name: --projects-carousel;
+    scroll-marker-group: after;
+}
+
+#projects::scroll-button(left),
+#projects::scroll-button(right) {
+    position: absolute;
+    position-anchor: --projects-carousel;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(234, 223, 200, 0.45);
+    border-radius: 50%;
+    background: rgba(18, 18, 18, 0.78);
+    color: var(--color-accent-bg);
+    font-family: Arial, sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#projects::scroll-button(left) {
+    content: "‹" / "Previous project";
+    position-area: left;
+    transform: translateX(1.5rem);
+}
+
+#projects::scroll-button(right) {
+    content: "›" / "Next project";
+    position-area: right;
+    transform: translateX(-1.5rem);
+}
+
+#projects::scroll-button(left):hover,
+#projects::scroll-button(right):hover {
+    border-color: var(--color-accent-bg);
+    background: var(--color-accent);
+    transform: scale(1.08);
+}
+
+#projects::scroll-button(left):disabled,
+#projects::scroll-button(right):disabled {
+    cursor: default;
+    opacity: 0.3;
+}
+
+#projects::scroll-marker-group {
+    position: absolute;
+    position-anchor: --projects-carousel;
+    position-area: bottom;
+    display: flex;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+#projects > .project::scroll-marker {
+    content: "";
+    width: 0.55rem;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(234, 223, 200, 0.3);
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+#projects > .project::scroll-marker:target-current {
+    background: var(--color-accent-bg);
+}
+
+@media (max-width: 768px) {
+    #projects::scroll-button(left),
+    #projects::scroll-button(right) {
+        width: 2.6rem;
+        font-size: 1.6rem;
+    }
+
+    #projects::scroll-button(left) {
+        transform: translateX(0.4rem);
+    }
+
+    #projects::scroll-button(right) {
+        transform: translateX(-0.4rem);
+    }
+}
+
+
+/* =========================================================
+   Skills accordion: kept exactly as you wrote it
+   (same markup, same CSS, same JS).
+   ========================================================= */
+  .acc-item {
+    background: #eadfc8;
+    border-radius: 35px;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    transition: border-radius .4s cubic-bezier(.32,.72,0,1);
+  }
+
+  .acc-item.is-open {
+    width: 100%;
+    border-radius: 28px;
+  }
+
+    .acc-item ul{
+    margin-block: 0;
+    list-style: none;
+    padding: 0;
+   }
+
+  .acc-trigger {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 30px 20px 18px;
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    color: #3b3226;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .acc-icon {
+    position: relative;
+    flex: none;
+    width: 28px; height: 28px;
+    border: 1.5px solid #3b3226;
+    border-radius: 50%;
+    transition: transform .4s cubic-bezier(.32,.72,0,1);
+  }
+  .acc-icon::before, .acc-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    background: #3b3226;
+    transform: translate(-50%, -50%);
+  }
+  .acc-icon::before { width: 12px; height: 1.5px; }
+  .acc-icon::after  { width: 1.5px; height: 12px; }
+  .acc-item.is-open .acc-icon { transform: rotate(45deg); }
+
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .4s cubic-bezier(.32,.72,0,1);
+  }
+  .acc-item.is-open .acc-panel { grid-template-rows: 1fr;
+   }
+  .acc-panel-inner { overflow: hidden; min-height: 0; }
+  .acc-content {
+    padding: 0 30px 26px 60px;
+    font: 17px/1.47 -apple-system, "SF Pro Text", Inter, Arial, sans-serif;
+    color: #3b3226;
+  }
+
+
+.skills.has-open .acc-item:not(.is-open) {
+    display: none;
+}
+
+
+.acc-item.is-open .acc-trigger {
+  cursor: default;
+}
+.acc-item.is-open .acc-icon {
+  cursor: pointer;
+}
