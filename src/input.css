@@ -1,31 +1,13 @@
-/* =========================================================
-   Tailwind v4 entry file
-   Build:  npm run build      (writes output.css, minified)
-   Watch:  npm run dev        (rebuilds on every save)
-   ========================================================= */
-
-/* Theme + utilities only, no Preflight (Tailwind's CSS reset).
-   Your original site relied on the browser's default styles
-   (h1/h2 bold, list margins, button padding...). Skipping
-   Preflight keeps those defaults, so the page looks the same. */
-@layer theme, base, components, utilities;
+@layer theme, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @source "../index.html";
 
-/* Your breakpoint was max-width: 768px. Tailwind's built-in max-md
-   stops at 767px, so this custom variant keeps your exact cut-off. */
 @custom-variant mobile (@media (max-width: 768px));
 
-/* Tailwind's default hover: only fires on devices that can hover.
-   Your CSS applied :hover everywhere, so keep that behaviour. */
 @custom-variant hover (&:hover);
 
-/* ---------- Design tokens -> utility classes ----------
-   --color-main      -> text-main, bg-main, border-main ...
-   --font-heading    -> font-heading
-   --ease-io         -> ease-io                            */
 @theme {
     --color-main: #f1f1f1;
     --color-hover: #f5f5dc;
@@ -39,8 +21,6 @@
     --ease-io: ease-in-out;
 }
 
-/* ---------- Layout variables (they change on mobile) ----------
-   Used in classes like w-(--content-width) */
 :root {
     --card-padding: clamp(1rem, 3vw, 2rem);
     --nav-height: 60px;
@@ -59,7 +39,6 @@
     }
 }
 
-/* ---------- Custom utilities (too long to read inline) ---------- */
 @utility bg-page {
     background: radial-gradient(
         ellipse 80% 100% at 20% 50%,
@@ -83,12 +62,6 @@
     -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
 
-
-/* =========================================================
-   Projects carousel: native CSS carousel features
-   (::scroll-button, ::scroll-marker, anchor positioning).
-   Tailwind has no utilities for these yet, so they stay as CSS.
-   ========================================================= */
 #projects {
     anchor-name: --projects-carousel;
     scroll-marker-group: after;
@@ -183,11 +156,6 @@
     }
 }
 
-
-/* =========================================================
-   Skills accordion: kept exactly as you wrote it
-   (same markup, same CSS, same JS).
-   ========================================================= */
   .acc-item {
     background: #eadfc8;
     border-radius: 35px;
@@ -256,11 +224,9 @@
     color: #3b3226;
   }
 
-
 .skills.has-open .acc-item:not(.is-open) {
     display: none;
 }
-
 
 .acc-item.is-open .acc-trigger {
   cursor: default;

@@ -19,9 +19,6 @@
     "url": "https://github.com/ali-abdelmotagally/MyPortfolio/issues"
   },
   "homepage": "https://github.com/ali-abdelmotagally/MyPortfolio#readme",
-  "dependencies": {
-    "bootstrap": "^5.3.8"
-  },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
