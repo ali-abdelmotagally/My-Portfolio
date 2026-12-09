@@ -37,9 +37,11 @@
                 <li class="mx-[12px]"><a href="#contact" class="relative no-underline text-main uppercase text-[1.12rem] transition-[color] duration-300 ease-io hover:text-hover after:content-[''] after:absolute after:left-0 after:-bottom-[0.35rem] after:w-full after:h-[2px] after:bg-hover after:scale-x-0 after:origin-center after:transition-transform after:duration-300 after:ease-io hover:after:scale-x-100 mobile:text-[40px]">Contact</a></li>
             </ul>
         </nav>
-        <button class="menu-btn hidden bg-none bg-transparent border-none text-main font-text text-[1.5rem] cursor-pointer
-                       mobile:block mobile:absolute mobile:top-0 mobile:right-[1.25rem] mobile:h-(--nav-height)"
-                aria-label="Toggle menu" aria-expanded="false">☰</button>
+        <button class="menu-btn hidden bg-none bg-transparent border-none p-0 text-main cursor-pointer
+                       mobile:flex mobile:items-center mobile:justify-center mobile:absolute mobile:top-0 mobile:right-[1.25rem] mobile:w-11 mobile:h-(--nav-height)"
+                aria-label="Toggle menu" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
     </header>
 
     <!-- Hero -->
@@ -50,203 +52,207 @@
 
     <!-- About -->
     <section class="flex justify-center w-full pt-(--section-gap)">
-        <div id="about" class="box-border w-(--content-width) p-(--card-padding) pb-0 overflow-hidden bg-main
-                               backdrop-blur-[20px] backdrop-saturate-[140%] rounded-[0_16px_0_16px]
-                               transition-[transform,background-color] duration-300 ease-io hover:bg-hover
-                               flex justify-between gap-4 min-h-[500px]
-                               mobile:flex-col mobile:min-h-0">
-            <div class="flex-1
-                        [&_p]:m-0 [&_p]:mb-3 [&_p]:text-[clamp(0.95rem,2vw,1.2rem)] [&_p]:leading-[1.6] [&_p]:text-dark">
-                <h3 class="m-0 mb-4 font-heading leading-[1.2] text-dark text-[clamp(1.3rem,3vw,2.5rem)]">Get to know me</h3>
-                <p>My name is Ali, I'm a passionate frontend developer based in <strong>Egypt</strong>.</p>
-                <p>I like to imagine, design and create, bringing thoughts into reality.</p>
-                <p>It starts with an idea, a simple wireframe, then a Figma design, and eventually a working code.</p>
-                <p>I mainly work with <strong>React</strong>, building experiences that are as enjoyable to use as they are to look at.</p>
+        <div id="about" class="about-card relative isolate box-border grid grid-cols-[1.1fr_1fr] w-(--content-width) min-h-[560px] overflow-hidden rounded-[0_16px_0_16px] bg-main
+                               mobile:grid-cols-1 mobile:min-h-0">
+            <div class="about-spotlight pointer-events-none absolute inset-0 -z-1" aria-hidden="true"></div>
+            <div class="bg-grain pointer-events-none absolute inset-0 opacity-35 mix-blend-multiply" aria-hidden="true"></div>
+
+            <div class="relative z-2 flex flex-col p-(--card-padding)
+                        [&_p]:m-0 [&_p]:mb-3 [&_p]:text-[clamp(0.95rem,2vw,1.15rem)] [&_p]:leading-[1.65] [&_p]:text-dark">
+                <span class="reveal mb-4 text-accent text-[0.72rem] font-bold tracking-[0.18em] uppercase">01 / About</span>
+                <h3 class="reveal-mask m-0 mb-6 font-heading leading-[1.05] text-dark text-[clamp(2rem,4.2vw,3.6rem)]"><span>Get to know me</span></h3>
+                <p class="reveal">My name is Ali, I'm a passionate frontend developer based in <strong>Egypt</strong>.</p>
+                <p class="reveal">I like to imagine, design and create, bringing thoughts into reality.</p>
+                <p class="reveal">It starts with an idea, a simple wireframe, then a Figma design, and eventually a working code.</p>
+                <p class="reveal">I mainly work with <strong>React</strong>, building experiences that are as enjoyable to use as they are to look at.</p>
+                <ul class="reveal flex flex-wrap gap-3 m-0 mt-auto pt-6 p-0 list-none mobile:gap-2">
+                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(59,50,38,0.14)] rounded-[12px] bg-[rgba(255,255,255,0.45)] backdrop-blur-[6px]">
+                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(59,50,38,0.7)]">Based in</span>
+                        <strong class="text-[0.95rem] text-dark">Egypt</strong>
+                    </li>
+                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(59,50,38,0.14)] rounded-[12px] bg-[rgba(255,255,255,0.45)] backdrop-blur-[6px]">
+                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(59,50,38,0.7)]">Builds with</span>
+                        <strong class="text-[0.95rem] text-dark">React &amp; Tailwind</strong>
+                    </li>
+                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(59,50,38,0.14)] rounded-[12px] bg-[rgba(255,255,255,0.45)] backdrop-blur-[6px]">
+                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(59,50,38,0.7)]">Analyzes with</span>
+                        <strong class="text-[0.95rem] text-dark">Python, SQL, Power BI</strong>
+                    </li>
+                </ul>
             </div>
-            <img class="block self-end max-w-[45%] max-h-[420px] object-contain
-                        drop-shadow-[25px_20px_25px_rgba(0,0,0,0.3)]
-                        mobile:self-center mobile:max-w-[80%] mobile:max-h-[300px]"
-                 src="./assets/portrait.webp" alt="Portrait of me">
+
+            <div class="relative z-1 min-h-[420px] mobile:min-h-[360px]">
+                <span class="about-halo" aria-hidden="true"></span>
+                <span class="about-ring" aria-hidden="true"></span>
+                <span class="about-watermark" aria-hidden="true">ALI</span>
+                <img class="about-portrait" src="./assets/portrait.webp" alt="Portrait of Ali" width="560" height="840">
+            </div>
         </div>
     </section>
 
     <!-- skills -->
-    <section class="flex justify-center w-full pt-(--section-gap)">
-        <div id="skills" class="box-border w-(--content-width) p-(--card-padding) overflow-hidden bg-main
-                                backdrop-blur-[20px] backdrop-saturate-[140%] rounded-[16px_0_16px_0]
-                                transition-[transform,background-color] duration-300 ease-io hover:bg-hover
-                                flex flex-col gap-4 min-h-[500px]">
-            <h3 class="m-0 pt-2 pr-0 pb-0 pl-4 font-heading leading-[1.2] text-dark text-[clamp(1.5rem,3vw,3rem)]">Skills</h3>
+    <section id="skills" class="skills-track relative mt-(--section-gap)">
+        <div class="sticky top-(--nav-height) box-border flex items-center justify-center h-[calc(100svh-var(--nav-height))] py-6 mobile:py-3">
+            <div class="relative isolate grid grid-cols-[minmax(15rem,0.75fr)_2fr] w-(--content-width) h-full max-h-[40rem] overflow-hidden rounded-[16px_0_16px_0] bg-main
+                        mobile:grid-cols-1 mobile:grid-rows-[auto_1fr] mobile:max-h-none">
+                <div class="bg-grain pointer-events-none absolute inset-0 -z-1 opacity-35 mix-blend-multiply" aria-hidden="true"></div>
 
-            <!-- Accordion -->
-            <div class="flex flex-col gap-8 p-2">
-  <div class="acc-item">
-    <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panel-frontend">
-      <span class="acc-icon" aria-hidden="true"></span>Frontend
-    </button>
-    <div class="acc-panel" id="panel-frontend" role="region">
-      <div class="acc-panel-inner">
-        <div class="acc-content">
-               <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>TypeScript</li>
-                <li>Bootstrap</li>
-                <li>Tailwind</li>
-                <li>Next.js</li>
-                <li>React.js</li>
-            </ul>
-        </div>
-      </div>
-    </div>
-  </div>
- 
-  <div class="acc-item">
-    <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panel-data">
-      <span class="acc-icon" aria-hidden="true"></span>Data Analysis
-    </button>
-    <div class="acc-panel" id="panel-data" role="region">
-      <div class="acc-panel-inner">
-        <div class="acc-content">
-            <ul>
-                <li>Excel</li>
-                <li>Power BI</li>
-                <li>SQL (MySQL, SSMS)</li>
-                <li>Python (NumPy, Pandas, Matplotlib, Seaborn)</li>
-                <li>Power Query</li>
-                <li>Data cleaning</li>
-                <li>Data visualization</li>
-            </ul>
-        </div>
-      </div>
-    </div>
-  </div>
- 
-  <div class="acc-item">
-    <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panel-languages">
-      <span class="acc-icon" aria-hidden="true"></span>Languages
-    </button>
-    <div class="acc-panel" id="panel-languages" role="region">
-      <div class="acc-panel-inner">
-        <div class="acc-content">
-             <ul>
-                <li>JavaScript</li>
-                <li>Python</li>
-                <li>Java</li>
-                <li>C++</li>
-                <li>C#</li>
-            </ul>
-        </div>
-      </div>
-    </div>
-  </div>
- 
-  <div class="acc-item">
-    <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="panel-tools">
-      <span class="acc-icon" aria-hidden="true"></span>General tools
-    </button>
-    <div class="acc-panel" id="panel-tools" role="region">
-      <div class="acc-panel-inner">
-        <div class="acc-content">
-             <ul>
-                <li>Git/Github</li>
-                <li>Figma</li>
-                <li>Jupyter Notebook</li>
-                <li>Kaggle</li>
-            </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+                <aside class="flex flex-col gap-6 p-(--card-padding) bg-accent-bg mobile:gap-3">
+                    <div>
+                        <span class="text-accent text-[0.72rem] font-bold tracking-[0.18em] uppercase">02 / Skills</span>
+                        <h3 class="m-0 mt-2 font-heading leading-none text-dark text-[clamp(2rem,4vw,3.4rem)] mobile:text-[1.8rem]">Skills</h3>
+                    </div>
+                    <div class="flex flex-col mobile:flex-row mobile:gap-2 mobile:overflow-x-auto mobile:-mx-(--card-padding) mobile:px-(--card-padding) [scrollbar-width:none]"
+                         role="tablist" aria-label="Skill categories">
+                        <button class="skill-tab" role="tab" id="tab-frontend" aria-controls="skill-frontend" aria-selected="true"><span class="skill-tab-num">01</span><span class="skill-tab-name">Frontend</span><span class="skill-tab-bar"></span></button>
+                        <button class="skill-tab" role="tab" id="tab-data-analysis" aria-controls="skill-data-analysis" aria-selected="false"><span class="skill-tab-num">02</span><span class="skill-tab-name">Data Analysis</span><span class="skill-tab-bar"></span></button>
+                        <button class="skill-tab" role="tab" id="tab-data-science" aria-controls="skill-data-science" aria-selected="false"><span class="skill-tab-num">03</span><span class="skill-tab-name">Data Science</span><span class="skill-tab-bar"></span></button>
+                        <button class="skill-tab" role="tab" id="tab-languages" aria-controls="skill-languages" aria-selected="false"><span class="skill-tab-num">04</span><span class="skill-tab-name">Languages</span><span class="skill-tab-bar"></span></button>
+                        <button class="skill-tab" role="tab" id="tab-tools" aria-controls="skill-tools" aria-selected="false"><span class="skill-tab-num">05</span><span class="skill-tab-name">General Tools</span><span class="skill-tab-bar"></span></button>
+                    </div>
+               
+                </aside>
+
+                <div class="relative grid min-h-0 p-(--card-padding) overflow-hidden">
+                    <article class="skill-panel is-active" id="skill-frontend" role="tabpanel" aria-labelledby="tab-frontend" data-num="01">
+                        <div class="skill-head">
+                            <h4 class="skill-title">Frontend</h4>
+                            <span class="skill-count"></span>
+                        </div>
+                        <p class="skill-lead">Interfaces that feel as good as they look, from a Figma frame to a responsive, working page.</p>
+                        <ul class="skill-chips">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                            <li>Bootstrap</li>
+                            <li>Tailwind</li>
+                            <li>Next.js</li>
+                            <li>React.js</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel" id="skill-data-analysis" role="tabpanel" aria-labelledby="tab-data-analysis" data-num="02">
+                        <div class="skill-head">
+                            <h4 class="skill-title">Data Analysis</h4>
+                            <span class="skill-count"></span>
+                        </div>
+                        <p class="skill-lead">Turning raw tables into clear answers: cleaning, modeling and visualizing data people can act on.</p>
+                        <ul class="skill-chips">
+                            <li>Excel</li>
+                            <li>Power BI</li>
+                            <li>SQL (MySQL, SSMS)</li>
+                            <li>Python (NumPy, Pandas, Matplotlib, Seaborn)</li>
+                            <li>Power Query</li>
+                            <li>Data cleaning</li>
+                            <li>Data visualization</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel" id="skill-data-science" role="tabpanel" aria-labelledby="tab-data-science" data-num="03">
+                        <div class="skill-head">
+                            <h4 class="skill-title">Data Science</h4>
+                            <span class="skill-badge">In progress</span>
+                        </div>
+                        <p class="skill-lead">The next step: using statistics and machine learning to predict, not just describe.</p>
+                        <ul class="skill-chips">
+                            <li>Statistics</li>
+                            <li>Probability</li>
+                            <li>Linear algebra</li>
+                            <li>Machine learning</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel" id="skill-languages" role="tabpanel" aria-labelledby="tab-languages" data-num="04">
+                        <div class="skill-head">
+                            <h4 class="skill-title">Languages</h4>
+                            <span class="skill-count"></span>
+                        </div>
+                        <p class="skill-lead">From low-level foundations in C++ to JavaScript for the web and Python for data.</p>
+                        <ul class="skill-chips">
+                            <li>JavaScript</li>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>C++</li>
+                            <li>C#</li>
+                        </ul>
+                    </article>
+
+                    <article class="skill-panel" id="skill-tools" role="tabpanel" aria-labelledby="tab-tools" data-num="05">
+                        <div class="skill-head">
+                            <h4 class="skill-title">General Tools</h4>
+                            <span class="skill-count"></span>
+                        </div>
+                        <p class="skill-lead">The everyday kit behind every project: designing, versioning and experimenting.</p>
+                        <ul class="skill-chips">
+                            <li>Git/GitHub</li>
+                            <li>Figma</li>
+                            <li>Jupyter Notebook</li>
+                            <li>Kaggle</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
 
-<section id="projects" aria-label="Selected projects"
+<section id="projects" class="mt-32 mobile:mt-24" aria-labelledby="projects-title">
+    <div class="flex flex-wrap items-end justify-between gap-6 w-(--content-width) mx-auto">
+        <div>
+            <span class="text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">03 / Projects</span>
+            <h3 id="projects-title" class="m-0 mt-2 font-heading leading-none text-main text-[clamp(2rem,4vw,3.4rem)]">Selected work</h3>
+        </div>
+        <p class="m-0 max-w-[26rem] text-[rgba(241,241,241,0.7)] text-[0.95rem] leading-[1.6]">Real projects across frontend and data, each with the code behind it.</p>
+    </div>
+
+    <div id="projects-carousel" aria-label="Selected projects"
          class="[counter-reset:project] grid grid-flow-col auto-cols-(--project-width) gap-[clamp(1rem,2vw,1.75rem)]
-                w-full box-border mt-32 ml-[calc(50%-50dvw)] pt-6 px-[max(1.25rem,calc((100dvw-85rem)/2))] pb-18
+                w-full box-border ml-[calc(50%-50dvw)] pt-10 px-[max(1.25rem,calc((100dvw-85rem)/2))] pb-18
                 overflow-x-auto snap-x snap-mandatory scroll-smooth
                 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mask-fade-x
                 mobile:pb-16 motion-reduce:scroll-auto">
 
-    <article class="project group relative [counter-increment:project] w-(--project-width) h-(--project-height) min-h-0 overflow-hidden border border-[rgba(234,223,200,0.35)] rounded-[1.5rem] bg-[#181716] snap-center isolate shadow-[0_1rem_2rem_rgba(0,0,0,0.25),0_2rem_5rem_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.15)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.45s_ease,box-shadow_0.45s_ease] hover:border-[rgba(234,223,200,0.75)] hover:[transform:translateY(-0.6rem)_rotateX(1deg)_rotateY(-1deg)] hover:shadow-[0_1.5rem_2.5rem_rgba(0,0,0,0.32),0_3rem_6rem_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] motion-reduce:[transition:none] motion-reduce:hover:[transform:none] before:content-[counter(project,decimal-leading-zero)] before:absolute before:top-4 before:left-4 before:z-3 before:grid before:place-items-center before:w-[2.4rem] before:h-[2.4rem] before:border before:border-[rgba(234,223,200,0.45)] before:rounded-[50%] before:bg-[rgba(18,18,18,0.65)] before:text-accent-bg before:text-[0.75rem] before:tracking-[0.08em] before:backdrop-blur-[12px] after:content-[''] after:absolute after:-right-24 after:-bottom-28 after:z-1 after:w-72 after:h-72 after:bg-[radial-gradient(circle,rgba(214,166,90,0.3),transparent_68%)] after:blur-[1.2rem] after:pointer-events-none">
-        <a class="relative z-2 block w-full h-full overflow-hidden text-main no-underline after:content-[''] after:absolute after:inset-0 after:z-1 after:bg-[linear-gradient(to_top,rgba(18,18,18,0.96)_0%,rgba(18,18,18,0.62)_34%,rgba(18,18,18,0.05)_72%,transparent_100%)]" href="https://github.com/ali-abdelmotagally/Social-media-project.git" target="_self" rel="noopener noreferrer">
-
-            <img
-                class="relative block w-full h-full object-cover object-center [filter:saturate(0.82)_contrast(0.95)] [transform:scale(1.01)] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),filter_0.8s_ease] group-hover:[filter:saturate(1)_contrast(1.05)] group-hover:[transform:scale(1.08)] group-focus-within:[filter:saturate(1)_contrast(1.05)] group-focus-within:[transform:scale(1.08)] motion-reduce:[transition:none]"
-                src="./assets/linkup.webp"
-                alt="Preview of the LinkUp social media website">
-
-            <div class="absolute right-0 bottom-0 left-0 z-2 p-6 [transform:translateY(calc(100%-6.8rem))] [transition:transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] group-hover:[transform:translateY(0)] group-focus-within:[transform:translateY(0)] mobile:[transform:translateY(0)] motion-reduce:[transition:none]">
-                <span class="block mb-3 text-accent-bg text-[0.7rem] font-bold tracking-[0.14em] uppercase">01 / Frontend</span>
-                <h2 class="m-0 mb-[0.65rem] text-main font-heading text-[clamp(1.5rem,3vw,2.4rem)] leading-none">LinkUp</h2>
-                <p class="m-0 mb-[1.2rem] text-[rgba(241,241,241,0.78)] text-[0.95rem] leading-[1.55]">
-                    Built LinkUp, a Social Media App with React &amp; Tailwind CSS.
-                </p>
-                <span class="text-accent-bg text-[0.8rem] tracking-[0.08em] uppercase">View project ↗</span>
+        <article class="project" id="project-linkup">
+            <img class="project-cover" src="./assets/linkup.webp" alt="Preview of the LinkUp social media website">
+            <div class="project-meta">
+                <span class="project-kicker">01 / Frontend</span>
+                <h2 class="project-title">LinkUp</h2>
+                <p class="project-desc">Built LinkUp, a Social Media App with React &amp; Tailwind CSS.</p>
+                <ul class="project-tags"><li>React</li><li>Tailwind</li></ul>
+                <div class="project-actions">
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Social-media-project.git">Code <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-        </a>
-    </article>
+        </article>
 
-    <article class="project group relative [counter-increment:project] w-(--project-width) h-(--project-height) min-h-0 overflow-hidden border border-[rgba(234,223,200,0.35)] rounded-[1.5rem] bg-[#181716] snap-center isolate shadow-[0_1rem_2rem_rgba(0,0,0,0.25),0_2rem_5rem_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.15)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.45s_ease,box-shadow_0.45s_ease] hover:border-[rgba(234,223,200,0.75)] hover:[transform:translateY(-0.6rem)_rotateX(1deg)_rotateY(-1deg)] hover:shadow-[0_1.5rem_2.5rem_rgba(0,0,0,0.32),0_3rem_6rem_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] motion-reduce:[transition:none] motion-reduce:hover:[transform:none] before:content-[counter(project,decimal-leading-zero)] before:absolute before:top-4 before:left-4 before:z-3 before:grid before:place-items-center before:w-[2.4rem] before:h-[2.4rem] before:border before:border-[rgba(234,223,200,0.45)] before:rounded-[50%] before:bg-[rgba(18,18,18,0.65)] before:text-accent-bg before:text-[0.75rem] before:tracking-[0.08em] before:backdrop-blur-[12px] after:content-[''] after:absolute after:-right-24 after:-bottom-28 after:z-1 after:w-72 after:h-72 after:bg-[radial-gradient(circle,rgba(214,166,90,0.3),transparent_68%)] after:blur-[1.2rem] after:pointer-events-none">
-        <a class="relative z-2 block w-full h-full overflow-hidden text-main no-underline after:content-[''] after:absolute after:inset-0 after:z-1 after:bg-[linear-gradient(to_top,rgba(18,18,18,0.96)_0%,rgba(18,18,18,0.62)_34%,rgba(18,18,18,0.05)_72%,transparent_100%)]" href="https://github.com/ali-abdelmotagally/Weather-App.git" target="_self" rel="noopener noreferrer">
-
-            <img
-                class="relative block w-full h-full object-cover object-center [filter:saturate(0.82)_contrast(0.95)] [transform:scale(1.01)] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),filter_0.8s_ease] group-hover:[filter:saturate(1)_contrast(1.05)] group-hover:[transform:scale(1.08)] group-focus-within:[filter:saturate(1)_contrast(1.05)] group-focus-within:[transform:scale(1.08)] motion-reduce:[transition:none]"
-                src="./assets/weather-app.webp"
-                alt="Preview of the Weather App">
-
-            <div class="absolute right-0 bottom-0 left-0 z-2 p-6 [transform:translateY(calc(100%-6.8rem))] [transition:transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] group-hover:[transform:translateY(0)] group-focus-within:[transform:translateY(0)] mobile:[transform:translateY(0)] motion-reduce:[transition:none]">
-                <span class="block mb-3 text-accent-bg text-[0.7rem] font-bold tracking-[0.14em] uppercase">02 / Frontend</span>
-                <h2 class="m-0 mb-[0.65rem] text-main font-heading text-[clamp(1.5rem,3vw,2.4rem)] leading-none">Weather App</h2>
-                <p class="m-0 mb-[1.2rem] text-[rgba(241,241,241,0.78)] text-[0.95rem] leading-[1.55]">
-                    Built a weather application using React, Tailwind CSS, and the Open-Meteo API.
-                </p>
-                <span class="text-accent-bg text-[0.8rem] tracking-[0.08em] uppercase">View project ↗</span>
+        <article class="project" id="project-weather">
+            <img class="project-cover" src="./assets/weather-app.webp" alt="Preview of the Weather App">
+            <div class="project-meta">
+                <span class="project-kicker">02 / Frontend</span>
+                <h2 class="project-title">Weather App</h2>
+                <p class="project-desc">Built a weather application using React, Tailwind CSS, and the Open-Meteo API.</p>
+                <ul class="project-tags"><li>React</li><li>Tailwind</li><li>Open-Meteo API</li></ul>
+                <div class="project-actions">
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Weather-App.git">Code <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-        </a>
-    </article>
+        </article>
 
-    <article class="project group relative [counter-increment:project] w-(--project-width) h-(--project-height) min-h-0 overflow-hidden border border-[rgba(234,223,200,0.35)] rounded-[1.5rem] bg-[#181716] snap-center isolate shadow-[0_1rem_2rem_rgba(0,0,0,0.25),0_2rem_5rem_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.15)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.45s_ease,box-shadow_0.45s_ease] hover:border-[rgba(234,223,200,0.75)] hover:[transform:translateY(-0.6rem)_rotateX(1deg)_rotateY(-1deg)] hover:shadow-[0_1.5rem_2.5rem_rgba(0,0,0,0.32),0_3rem_6rem_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] motion-reduce:[transition:none] motion-reduce:hover:[transform:none] before:content-[counter(project,decimal-leading-zero)] before:absolute before:top-4 before:left-4 before:z-3 before:grid before:place-items-center before:w-[2.4rem] before:h-[2.4rem] before:border before:border-[rgba(234,223,200,0.45)] before:rounded-[50%] before:bg-[rgba(18,18,18,0.65)] before:text-accent-bg before:text-[0.75rem] before:tracking-[0.08em] before:backdrop-blur-[12px] after:content-[''] after:absolute after:-right-24 after:-bottom-28 after:z-1 after:w-72 after:h-72 after:bg-[radial-gradient(circle,rgba(214,166,90,0.3),transparent_68%)] after:blur-[1.2rem] after:pointer-events-none">
-        <a class="relative z-2 block w-full h-full overflow-hidden text-main no-underline after:content-[''] after:absolute after:inset-0 after:z-1 after:bg-[linear-gradient(to_top,rgba(18,18,18,0.96)_0%,rgba(18,18,18,0.62)_34%,rgba(18,18,18,0.05)_72%,transparent_100%)]" href="https://github.com/ali-abdelmotagally/Olist-Analysis.git" target="_self" rel="noopener noreferrer">
-
-            <img
-                class="relative block w-full h-full object-cover object-center [filter:saturate(0.82)_contrast(0.95)] [transform:scale(1.01)] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),filter_0.8s_ease] group-hover:[filter:saturate(1)_contrast(1.05)] group-hover:[transform:scale(1.08)] group-focus-within:[filter:saturate(1)_contrast(1.05)] group-focus-within:[transform:scale(1.08)] motion-reduce:[transition:none]"
-                src="./assets/olist-dashboard.webp"
-                alt="Preview of the third project">
-
-            <div class="absolute right-0 bottom-0 left-0 z-2 p-6 [transform:translateY(calc(100%-6.8rem))] [transition:transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] group-hover:[transform:translateY(0)] group-focus-within:[transform:translateY(0)] mobile:[transform:translateY(0)] motion-reduce:[transition:none]">
-                <span class="block mb-3 text-accent-bg text-[0.7rem] font-bold tracking-[0.14em] uppercase">03 / Data Analysis</span>
-                <h2 class="m-0 mb-[0.65rem] text-main font-heading text-[clamp(1.5rem,3vw,2.4rem)] leading-none">Olist E-commerce</h2>
-                <p class="m-0 mb-[1.2rem] text-[rgba(241,241,241,0.78)] text-[0.95rem] leading-[1.55]">
-                    Analyzed the Olist E-commerce dataset using Python, SQL, and Power BI to gain insights into customer behavior, sales trends, and product performance.
-                </p>
-                <span class="text-accent-bg text-[0.8rem] tracking-[0.08em] uppercase">View project ↗</span>
+        <article class="project" id="project-olist">
+            <img class="project-cover" src="./assets/olist-dashboard.webp" alt="Preview of the Olist e-commerce dashboard">
+            <div class="project-meta">
+                <span class="project-kicker">03 / Data Analysis</span>
+                <h2 class="project-title">Olist E-commerce</h2>
+                <p class="project-desc">Analyzed the Olist E-commerce dataset using Python, SQL, and Power BI to gain insights into customer behavior, sales trends, and product performance.</p>
+                <ul class="project-tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul>
+                <div class="project-actions">
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Olist-Analysis.git">Code <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-        </a>
-    </article>
+        </article>
 
-    <article class="project group relative [counter-increment:project] w-(--project-width) h-(--project-height) min-h-0 overflow-hidden border border-[rgba(234,223,200,0.35)] rounded-[1.5rem] bg-[#181716] snap-center isolate shadow-[0_1rem_2rem_rgba(0,0,0,0.25),0_2rem_5rem_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.15)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.45s_ease,box-shadow_0.45s_ease] hover:border-[rgba(234,223,200,0.75)] hover:[transform:translateY(-0.6rem)_rotateX(1deg)_rotateY(-1deg)] hover:shadow-[0_1.5rem_2.5rem_rgba(0,0,0,0.32),0_3rem_6rem_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] motion-reduce:[transition:none] motion-reduce:hover:[transform:none] before:content-[counter(project,decimal-leading-zero)] before:absolute before:top-4 before:left-4 before:z-3 before:grid before:place-items-center before:w-[2.4rem] before:h-[2.4rem] before:border before:border-[rgba(234,223,200,0.45)] before:rounded-[50%] before:bg-[rgba(18,18,18,0.65)] before:text-accent-bg before:text-[0.75rem] before:tracking-[0.08em] before:backdrop-blur-[12px] after:content-[''] after:absolute after:-right-24 after:-bottom-28 after:z-1 after:w-72 after:h-72 after:bg-[radial-gradient(circle,rgba(214,166,90,0.3),transparent_68%)] after:blur-[1.2rem] after:pointer-events-none">
-        <a class="relative z-2 block w-full h-full overflow-hidden text-main no-underline after:content-[''] after:absolute after:inset-0 after:z-1 after:bg-[linear-gradient(to_top,rgba(18,18,18,0.96)_0%,rgba(18,18,18,0.62)_34%,rgba(18,18,18,0.05)_72%,transparent_100%)]" href="#" target="_self" rel="noopener noreferrer">
-
-            <img
-                class="relative block w-full h-full object-cover object-center [filter:saturate(0.82)_contrast(0.95)] [transform:scale(1.01)] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),filter_0.8s_ease] group-hover:[filter:saturate(1)_contrast(1.05)] group-hover:[transform:scale(1.08)] group-focus-within:[filter:saturate(1)_contrast(1.05)] group-focus-within:[transform:scale(1.08)] motion-reduce:[transition:none]"
-                src="./assets/project-four-preview.jpg"
-                alt="Preview of the fourth project">
-
-            <div class="absolute right-0 bottom-0 left-0 z-2 p-6 [transform:translateY(calc(100%-6.8rem))] [transition:transform_0.5s_cubic-bezier(0.2,0.8,0.2,1)] group-hover:[transform:translateY(0)] group-focus-within:[transform:translateY(0)] mobile:[transform:translateY(0)] motion-reduce:[transition:none]">
-                <span class="block mb-3 text-accent-bg text-[0.7rem] font-bold tracking-[0.14em] uppercase">04 / Design</span>
-                <h2 class="m-0 mb-[0.65rem] text-main font-heading text-[clamp(1.5rem,3vw,2.4rem)] leading-none">Project Four</h2>
-                <p class="m-0 mb-[1.2rem] text-[rgba(241,241,241,0.78)] text-[0.95rem] leading-[1.55]">
-                    Add a short description of this project here.
-                </p>
-                <span class="text-accent-bg text-[0.8rem] tracking-[0.08em] uppercase">View project ↗</span>
-            </div>
-        </a>
-    </article>
-
+    </div>
 </section>
 
 
