@@ -707,7 +707,7 @@
   .contact-links a:hover {
     color: var(--color-hover);
   }
-  /* Right arrow that turns upright (↗) on hover: CV buttons and project Code buttons */
+  /* Right arrow that turns upright (↗) on hover: CV button, project Code buttons, contact links */
   .project-btn .btn-icon {
     width: 16px;
     height: 16px;
