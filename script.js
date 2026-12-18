@@ -39,6 +39,29 @@ if (lenis) {
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+/* Cards with a spotlight under the cursor (hero portrait, contact) */
+document.querySelectorAll(".spot-card").forEach(card => {
+    card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    });
+});
+
+/* Copy email */
+document.querySelectorAll("[data-copy]").forEach(button => {
+    const label = button.querySelector("[data-copy-label]");
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            label.textContent = "Copied";
+        } catch {
+            label.textContent = "Press Ctrl+C";
+        }
+        setTimeout(() => (label.textContent = "Copy email"), 1800);
+    });
+});
+
 const revealObserver = new IntersectionObserver(
     entries => {
         entries.forEach(entry => {
@@ -56,33 +79,6 @@ document.querySelectorAll(".reveal, .reveal-mask").forEach(el => {
     el.style.setProperty("--d", `${siblings.indexOf(el) * 90}ms`);
     revealObserver.observe(el);
 });
-
-const about = document.querySelector(".about-card");
-
-about.addEventListener("pointermove", event => {
-    if (event.pointerType !== "mouse") return;
-    const rect = about.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    about.style.setProperty("--mx", `${x}px`);
-    about.style.setProperty("--my", `${y}px`);
-    about.style.setProperty("--px", ((x / rect.width) * 2 - 1).toFixed(3));
-    about.style.setProperty("--py", ((y / rect.height) * 2 - 1).toFixed(3));
-});
-
-about.addEventListener("pointerleave", () => {
-    about.style.setProperty("--px", 0);
-    about.style.setProperty("--py", 0);
-});
-
-function updateAbout() {
-    const rect = about.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const enter = clamp((vh - rect.top) / (rect.height * 0.75), 0, 1);
-    const pass = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-    about.style.setProperty("--enter", enter.toFixed(3));
-    about.style.setProperty("--wm", `${((0.5 - pass) * 160).toFixed(1)}px`);
-}
 
 const skills = document.querySelector("#skills");
 const tabs = [...skills.querySelectorAll(".skill-tab")];
@@ -186,7 +182,6 @@ function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-        updateAbout();
         updateSkills();
         ticking = false;
     });
