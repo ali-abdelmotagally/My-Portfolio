@@ -47,19 +47,28 @@
 
     <!-- Hero -->
     <section id="home" class="box-border grid grid-cols-[1.3fr_1fr] items-center gap-[clamp(2rem,5vw,4.5rem)] w-[min(85%,85rem)] min-h-hero mx-auto py-[clamp(2rem,6vh,4rem)]
-                               mobile:w-(--content-width) mobile:grid-cols-1 mobile:gap-10 mobile:pt-8">
-        <div>
+                               mobile:w-(--content-width) mobile:grid-cols-1 mobile:gap-0 mobile:pt-8">
+        <!-- On mobile this wrapper dissolves (display: contents) so the buttons can move below the portrait -->
+        <div class="mobile:contents">
             <!-- <p class="reveal m-0 text-[0.95rem] text-[rgba(241,241,241,0.65)]">Ali Adel</p> -->
             <h1 class="reveal m-0 mt-6 leading-[0.95] font-heading text-[clamp(2.75rem,6vw,5.75rem)] text-main">HEY, THIS IS
                 <a href="#about" class="no-underline text-main transition-[color] duration-300 ease-io hover:text-hover">ALI.</a></h1>
             <p class="reveal m-0 mt-6 max-w-[30rem] text-[clamp(1rem,1.4vw,1.2rem)] leading-[1.6] text-[rgba(241,241,241,0.7)]">I like to imagine, design and create, bringing thoughts into reality.</p>
-            <div class="reveal flex flex-wrap items-center gap-3 mt-10">
-                <a class="btn btn-primary" href="./assets/cv.pdf" download>Download CV <svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                <a class="btn" href="#projects">See projects</a>
+            <!-- Two equal columns sized to the wider button, so both buttons share the Download CV width; on phones they split the row in two equal halves -->
+            <div class="reveal grid grid-cols-[1fr_1fr] w-fit gap-3 mt-10 mobile:order-1 mobile:w-full mobile:gap-2">
+                <a href="./assets/cv.pdf" download class="group relative isolate overflow-hidden inline-flex items-center justify-between gap-4 py-[6px] pr-[6px] pl-[30px] whitespace-nowrap mobile:gap-1.5 mobile:p-2 mobile:pl-3.5 mobile:text-[0.85rem] rounded-[50px] bg-main font-text text-[#121212] no-underline
+                          before:content-[''] before:absolute before:-z-1 before:top-[6px] before:right-[6px] before:w-[44px] before:h-[44px] before:rounded-[50%] mobile:before:top-2 mobile:before:right-2 mobile:before:w-10 mobile:before:h-10
+                          before:bg-accent-bg before:[transition:all_0.55s_cubic-bezier(0.7,0,0.2,1)]
+                          hover:before:top-0 hover:before:right-0 hover:before:w-full hover:before:h-full hover:before:rounded-[0%]
+                          focus-visible:before:top-0 focus-visible:before:right-0 focus-visible:before:w-full focus-visible:before:h-full focus-visible:before:rounded-[0%]">
+                    Download CV
+                    <span class="w-[44px] h-[44px] mobile:w-10 mobile:h-10 grid place-items-center text-[1.2rem] [transition:transform_0.5s_ease] group-hover:[transform:rotate(-45deg)] group-focus-visible:[transform:rotate(-45deg)]" aria-hidden="true">→</span>
+                </a>
+                <a class="btn h-14 px-[30px] rounded-[50px] whitespace-nowrap mobile:px-3 mobile:text-[0.85rem]" href="#projects">See projects</a>
             </div>
         </div>
 
-        <figure class="hero-portrait spot-card reveal m-0">
+        <figure class="hero-portrait spot-card reveal m-0 mobile:mt-10">
             <img src="./assets/portrait.webp" alt="Portrait of Ali" width="560" height="840" fetchpriority="high">
         </figure>
     </section>
@@ -208,7 +217,7 @@
             <span class="text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">03 / Projects</span>
             <h3 id="projects-title" class="m-0 mt-2 font-heading leading-none text-main text-[clamp(2rem,4vw,3.4rem)]">Selected work</h3>
         </div>
-        <p class="m-0 max-w-[26rem] text-[rgba(241,241,241,0.7)] text-[0.95rem] leading-[1.6]">Real projects across frontend and data, each with the code behind it.</p>
+        <p class="m-0 max-w-[26rem] text-[rgba(241,241,241,0.7)] text-[0.95rem] leading-[1.6]">Selection of my best projects in frontend and data.</p>
     </div>
 
     <div id="projects-carousel" aria-label="Selected projects"
