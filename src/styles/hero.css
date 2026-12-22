@@ -1,0 +1,101 @@
+/* First screen: title and buttons on the left, portrait on the right */
+
+.hero {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    width: min(85%, 85rem);
+    min-height: calc(100svh - var(--nav-height));
+    margin: 0 auto;
+    padding: clamp(2rem, 6vh, 4rem) 0;
+
+    @variant mobile {
+        grid-template-columns: 1fr;
+        gap: 0;
+        width: var(--content-width);
+        padding-top: 2rem;
+    }
+}
+
+/* On phones this wrapper dissolves, so the buttons can move below the portrait */
+.hero-text {
+    @variant mobile {
+        display: contents;
+    }
+}
+
+.hero-title {
+    margin: 1.5rem 0 0;
+    color: var(--color-main);
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 6vw, 5.75rem);
+    line-height: 0.95;
+
+    a {
+        color: var(--color-main);
+        text-decoration: none;
+        transition: color 0.3s ease-in-out;
+
+        &:hover {
+            color: var(--color-hover);
+        }
+    }
+}
+
+.hero-lead {
+    max-width: 30rem;
+    margin: 1.5rem 0 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+}
+
+/* Two equal columns, so both buttons are always the same width */
+.hero-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: fit-content;
+    margin-top: 2.5rem;
+
+    @variant mobile {
+        order: 1;
+        gap: 0.5rem;
+        width: 100%;
+    }
+}
+
+/* Portrait card */
+
+.hero-portrait {
+    justify-self: end;
+    width: 100%;
+    max-height: calc(100svh - var(--nav-height) - 6rem);
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgb(234 223 200 / 9%);
+    border-radius: 24px;
+    background: radial-gradient(ellipse 70% 60% at 50% 38%, #2b2823, #181716 72%);
+    box-shadow: 0 2.5rem 5rem -2.5rem rgb(0 0 0 / 70%);
+
+    img {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        z-index: 0;
+        width: auto;
+        height: 94%;
+        translate: -50% 0;
+        filter: drop-shadow(1.25rem 1rem 1.5rem rgb(0 0 0 / 30%));
+        mask-image: linear-gradient(to bottom, black 82%, transparent);
+    }
+
+    @variant mobile {
+        justify-self: stretch;
+        max-height: none;
+        margin-top: 2.5rem;
+    }
+}

@@ -1,0 +1,113 @@
+/* Contact card at the bottom of both pages */
+
+.contact {
+    width: var(--content-width);
+    margin: var(--section-gap) auto clamp(2rem, 6vw, 4rem);
+
+    .section-title {
+        margin-top: 0.75rem;
+        line-height: 1.05;
+    }
+}
+
+.contact-card {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border: 1px solid rgb(234 223 200 / 9%);
+    border-radius: 20px;
+    background: rgb(24 24 23 / 72%);
+
+    @variant mobile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+}
+
+.contact-lead {
+    max-width: 28rem;
+    margin: 1.5rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.65;
+}
+
+.contact-links {
+    align-self: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li {
+        border-top: 1px solid rgb(234 223 200 / 10%);
+    }
+
+    a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 3.5rem;
+        color: var(--color-main);
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+            color: var(--color-hover);
+        }
+
+        &:focus-visible {
+            border-radius: 4px;
+            outline: 2px solid var(--color-accent-bg);
+            outline-offset: 2px;
+        }
+
+        &:hover .icon,
+        &:focus-visible .icon {
+            transform: rotate(-45deg);
+        }
+    }
+}
+
+/* Light that follows the mouse (Contact card and portrait). script.js sets --mx and --my */
+
+.spot-card {
+    --mx: 50%;
+    --my: 50%;
+
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    /* Glow on the surface */
+    &::before {
+        z-index: -1;
+        background: radial-gradient(380px circle at var(--mx) var(--my), rgb(234 223 200 / 9%), transparent 65%);
+    }
+
+    /* Glow on the border only: the mask cuts out the middle */
+    &::after {
+        padding: 1px;
+        background: radial-gradient(260px circle at var(--mx) var(--my), var(--color-outline), transparent 70%);
+        mask:
+            linear-gradient(black 0 0) content-box exclude,
+            linear-gradient(black 0 0);
+    }
+
+    &:hover,
+    &:focus-within {
+        &::before,
+        &::after {
+            opacity: 1;
+        }
+    }
+}

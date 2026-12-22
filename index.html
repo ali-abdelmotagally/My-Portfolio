@@ -1,299 +1,345 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth scroll-pt-[calc(var(--nav-height)+1rem)]">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ali Adel</title>
-    <meta name="description" content="Portfolio of Ali, a frontend developer based in Egypt.">
-
+    <meta name="description" content="Portfolio of Ali, a data analyst based in Egypt who works with SQL, Python, and Power BI.">
     <link rel="icon" href="AAA.svg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:opsz,wght@14..32,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;700&display=swap">
+
     <link rel="stylesheet" href="output.css">
-    <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.css">
 </head>
-<body class="m-0 min-h-screen relative isolate bg-dark font-text">
+<body>
 
-
-    <!-- Navbar -->
-    <header class="nav box-border flex justify-between items-center sticky top-0 z-1000 w-full h-(--nav-height) pr-4
-                   bg-[rgba(20,20,20,0.25)] backdrop-blur-[20px] backdrop-saturate-[140%]
-                   mobile:flex-col mobile:justify-start mobile:pr-0">
-        <div class="logo mobile:flex mobile:justify-center mobile:items-center mobile:w-full mobile:h-(--nav-height)
-                    mobile:in-[.menu-open]:w-[90%] mobile:in-[.menu-open]:border-b mobile:in-[.menu-open]:border-[#f1f1f1]">
-            <a href="#home" class="inline-block ml-2 no-underline text-main font-heading text-[3rem] font-bold leading-none tracking-[-16px]
-                                   transition-[color] duration-300 ease-io hover:text-hover mobile:pr-[20px]">AAA</a>
+    <!-- Menu -->
+    <header class="nav">
+        <div class="nav-logo">
+            <a href="#home">AAA</a>
         </div>
-        <nav class="items mobile:hidden mobile:absolute mobile:top-full mobile:left-0 mobile:w-full
-                    mobile:h-[calc(100dvh-var(--nav-height))] mobile:pt-4 mobile:bg-[rgba(20,20,20,0.98)]
-                    mobile:in-[.menu-open]:block">
-            <ul class="flex list-none m-0 p-0 mobile:flex-col mobile:items-center mobile:gap-4 mobile:py-6 mobile:px-0">
-                <li class="mx-[12px]"><a href="#about" class="relative no-underline text-main uppercase text-[1.12rem] transition-[color] duration-300 ease-io hover:text-hover after:content-[''] after:absolute after:left-0 after:-bottom-[0.35rem] after:w-full after:h-[2px] after:bg-hover after:scale-x-0 after:origin-center after:transition-transform after:duration-300 after:ease-io hover:after:scale-x-100 mobile:text-[40px]">About</a></li>
-                <li class="mx-[12px]"><a href="#skills" class="relative no-underline text-main uppercase text-[1.12rem] transition-[color] duration-300 ease-io hover:text-hover after:content-[''] after:absolute after:left-0 after:-bottom-[0.35rem] after:w-full after:h-[2px] after:bg-hover after:scale-x-0 after:origin-center after:transition-transform after:duration-300 after:ease-io hover:after:scale-x-100 mobile:text-[40px]">Skills</a></li>
-                <li class="mx-[12px]"><a href="#projects" class="relative no-underline text-main uppercase text-[1.12rem] transition-[color] duration-300 ease-io hover:text-hover after:content-[''] after:absolute after:left-0 after:-bottom-[0.35rem] after:w-full after:h-[2px] after:bg-hover after:scale-x-0 after:origin-center after:transition-transform after:duration-300 after:ease-io hover:after:scale-x-100 mobile:text-[40px]">Projects</a></li>
-                <li class="mx-[12px]"><a href="#contact" class="relative no-underline text-main uppercase text-[1.12rem] transition-[color] duration-300 ease-io hover:text-hover after:content-[''] after:absolute after:left-0 after:-bottom-[0.35rem] after:w-full after:h-[2px] after:bg-hover after:scale-x-0 after:origin-center after:transition-transform after:duration-300 after:ease-io hover:after:scale-x-100 mobile:text-[40px]">Contact</a></li>
+
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
-        <button class="menu-btn hidden bg-none bg-transparent border-none p-0 text-main cursor-pointer
-                       mobile:flex mobile:items-center mobile:justify-center mobile:absolute mobile:top-0 mobile:right-[1.25rem] mobile:w-11 mobile:h-(--nav-height)"
-                aria-label="Toggle menu" aria-expanded="false">
-            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
         </button>
     </header>
 
     <!-- Hero -->
-    <section id="home" class="box-border grid grid-cols-[1.3fr_1fr] items-center gap-[clamp(2rem,5vw,4.5rem)] w-[min(85%,85rem)] min-h-hero mx-auto py-[clamp(2rem,6vh,4rem)]
-                               mobile:w-(--content-width) mobile:grid-cols-1 mobile:gap-0 mobile:pt-8">
-        <!-- On mobile this wrapper dissolves (display: contents) so the buttons can move below the portrait -->
-        <div class="mobile:contents">
-            <!-- <p class="reveal m-0 text-[0.95rem] text-[rgba(241,241,241,0.65)]">Ali Adel</p> -->
-            <h1 class="reveal m-0 mt-6 leading-[0.95] font-heading text-[clamp(2.75rem,6vw,5.75rem)] text-main">HEY, THIS IS
-                <a href="#about" class="no-underline text-main transition-[color] duration-300 ease-io hover:text-hover">ALI.</a></h1>
-            <p class="reveal m-0 mt-6 max-w-[30rem] text-[clamp(1rem,1.4vw,1.2rem)] leading-[1.6] text-[rgba(241,241,241,0.7)]">I like to imagine, design and create, bringing thoughts into reality.</p>
-            <!-- Two equal columns sized to the wider button, so both buttons share the Download CV width; on phones they split the row in two equal halves -->
-            <div class="reveal grid grid-cols-[1fr_1fr] w-fit gap-3 mt-10 mobile:order-1 mobile:w-full mobile:gap-2">
-                <a href="./assets/cv.pdf" download class="group relative isolate overflow-hidden inline-flex items-center justify-between gap-4 py-[6px] pr-[6px] pl-[30px] whitespace-nowrap mobile:gap-1.5 mobile:p-2 mobile:pl-3.5 mobile:text-[0.85rem] rounded-[50px] bg-main font-text text-[#121212] no-underline
-                          before:content-[''] before:absolute before:-z-1 before:top-[6px] before:right-[6px] before:w-[44px] before:h-[44px] before:rounded-[50%] mobile:before:top-2 mobile:before:right-2 mobile:before:w-10 mobile:before:h-10
-                          before:bg-accent-bg before:[transition:all_0.55s_cubic-bezier(0.7,0,0.2,1)]
-                          hover:before:top-0 hover:before:right-0 hover:before:w-full hover:before:h-full hover:before:rounded-[0%]
-                          focus-visible:before:top-0 focus-visible:before:right-0 focus-visible:before:w-full focus-visible:before:h-full focus-visible:before:rounded-[0%]">
-                    Download CV
-                    <span class="w-[44px] h-[44px] mobile:w-10 mobile:h-10 grid place-items-center text-[1.2rem] [transition:transform_0.5s_ease] group-hover:[transform:rotate(-45deg)] group-focus-visible:[transform:rotate(-45deg)]" aria-hidden="true">→</span>
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1 class="hero-title reveal">HEY, THIS IS <a href="#about">ALI.</a></h1>
+            <p class="hero-lead reveal">I like to imagine, design and create, bringing thoughts into reality.</p>
+
+            <div class="hero-buttons reveal">
+                <a class="btn-flood" href="./assets/cv.pdf" download>
+                    <span class="btn-label">Download CV</span>
+                    <span class="icon icon-arrow"></span>
                 </a>
-                <a class="btn h-14 px-[30px] rounded-[50px] whitespace-nowrap mobile:px-3 mobile:text-[0.85rem]" href="#projects">See projects</a>
+                <a class="btn-flood" href="#projects">
+                    <span class="btn-label">See projects</span>
+                    <span class="icon icon-arrow"></span>
+                </a>
             </div>
         </div>
 
-        <figure class="hero-portrait spot-card reveal m-0 mobile:mt-10">
+        <figure class="hero-portrait spot-card reveal">
             <img src="./assets/portrait.webp" alt="Portrait of Ali" width="560" height="840" fetchpriority="high">
         </figure>
     </section>
 
     <!-- About -->
-    <section class="flex justify-center w-full pt-(--section-gap)">
-        <div id="about" class="box-border grid grid-cols-[1fr_1.6fr] gap-[clamp(2rem,5vw,5rem)] w-(--content-width) py-[clamp(3rem,8vw,6rem)]
-                               mobile:grid-cols-1 mobile:gap-6">
+    <section class="about">
+        <div id="about" class="about-content">
             <header>
-                <span class="reveal block mb-4 text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">01 / About</span>
-                <h3 class="reveal-mask m-0 font-heading leading-[1.05] text-main text-[clamp(2rem,4.2vw,3.6rem)]"><span>Get to know me</span></h3>
+                <span class="section-label reveal">01 / About</span>
+                <h3 class="section-title reveal-mask"><span>Get to know me</span></h3>
             </header>
-            <div class="flex flex-col max-w-[40rem]
-                        [&_p]:m-0 [&_p]:mb-3 [&_p]:text-[clamp(0.95rem,2vw,1.15rem)] [&_p]:leading-[1.65] [&_p]:text-[rgba(241,241,241,0.72)] [&_strong]:text-main">
-                <p class="reveal">My name is Ali, I'm a passionate frontend developer based in <strong>Egypt</strong>.</p>
+
+            <div class="about-text">
+                <p class="reveal">My name is Ali, I'm a passionate data analyst based in <strong>Egypt</strong>.</p>
                 <p class="reveal">I like to imagine, design and create, bringing thoughts into reality.</p>
-                <p class="reveal">It starts with an idea, a simple wireframe, then a Figma design, and eventually a working code.</p>
-                <p class="reveal">I mainly work with <strong>React</strong>, building experiences that are as enjoyable to use as they are to look at.</p>
-                <ul class="reveal flex flex-wrap gap-3 m-0 pt-6 p-0 list-none mobile:gap-2">
-                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(234,223,200,0.16)] rounded-[12px] bg-[rgba(234,223,200,0.04)]">
-                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(241,241,241,0.55)]">Based in</span>
-                        <strong class="text-[0.95rem] text-main">Egypt</strong>
+                <p class="reveal">It starts with a question, then messy data, a lot of cleaning, and eventually a dashboard that answers it.</p>
+                <p class="reveal">I mainly work with <strong>SQL, Python, and Power BI</strong>. I also build websites with <strong>React</strong>.</p>
+
+                <ul class="facts reveal">
+                    <li>
+                        <span>Based in</span>
+                        <strong>Egypt</strong>
                     </li>
-                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(234,223,200,0.16)] rounded-[12px] bg-[rgba(234,223,200,0.04)]">
-                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(241,241,241,0.55)]">Builds with</span>
-                        <strong class="text-[0.95rem] text-main">React &amp; Tailwind</strong>
+                    <li>
+                        <span>Builds with</span>
+                        <strong>React &amp; Tailwind</strong>
                     </li>
-                    <li class="flex flex-col gap-1 px-4 py-3 border border-[rgba(234,223,200,0.16)] rounded-[12px] bg-[rgba(234,223,200,0.04)]">
-                        <span class="text-[0.66rem] tracking-[0.14em] uppercase text-[rgba(241,241,241,0.55)]">Analyzes with</span>
-                        <strong class="text-[0.95rem] text-main">Python, SQL, Power BI</strong>
+                    <li>
+                        <span>Analyzes with</span>
+                        <strong>Python, SQL, Power BI</strong>
                     </li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- skills -->
-    <section id="skills" class="skills-track relative mt-(--section-gap)">
-        <div class="sticky top-(--nav-height) box-border flex items-center justify-center h-[calc(100svh-var(--nav-height))] py-6 mobile:py-3">
-            <div class="relative isolate grid grid-cols-[minmax(15rem,0.75fr)_2fr] w-(--content-width) h-full max-h-[40rem]
-                        mobile:grid-cols-1 mobile:grid-rows-[auto_1fr] mobile:max-h-none">
-                <aside class="flex flex-col gap-6 p-(--card-padding) pl-0 mobile:gap-3 mobile:px-0">
-                    <div>
-                        <span class="text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">02 / Skills</span>
-                        <h3 class="m-0 mt-2 font-heading leading-none text-main text-[clamp(2rem,4vw,3.4rem)] mobile:text-[1.8rem]">Skills</h3>
-                    </div>
-                    <div class="flex flex-col mobile:flex-row mobile:gap-2 mobile:overflow-x-auto mobile:-mx-(--card-padding) mobile:px-(--card-padding) [scrollbar-width:none]"
-                         role="tablist" aria-label="Skill categories">
-                        <button class="skill-tab" role="tab" id="tab-frontend" aria-controls="skill-frontend" aria-selected="true"><span class="skill-tab-num">01</span><span class="skill-tab-name">Frontend</span><span class="skill-tab-bar"></span></button>
-                        <button class="skill-tab" role="tab" id="tab-data-analysis" aria-controls="skill-data-analysis" aria-selected="false"><span class="skill-tab-num">02</span><span class="skill-tab-name">Data Analysis</span><span class="skill-tab-bar"></span></button>
-                        <!-- <button class="skill-tab" role="tab" id="tab-data-science" aria-controls="skill-data-science" aria-selected="false"><span class="skill-tab-num">03</span><span class="skill-tab-name">Data Science</span><span class="skill-tab-bar"></span></button> -->
-                        <button class="skill-tab" role="tab" id="tab-languages" aria-controls="skill-languages" aria-selected="false"><span class="skill-tab-num">03</span><span class="skill-tab-name">Languages</span><span class="skill-tab-bar"></span></button>
-                        <button class="skill-tab" role="tab" id="tab-tools" aria-controls="skill-tools" aria-selected="false"><span class="skill-tab-num">04</span><span class="skill-tab-name">General Tools</span><span class="skill-tab-bar"></span></button>
-                    </div>
-               
-                </aside>
-
-                <div class="relative grid min-h-0 p-(--card-padding) pr-0 overflow-hidden mobile:px-0">
-                    <article class="skill-panel is-active" id="skill-frontend" role="tabpanel" aria-labelledby="tab-frontend" data-num="01">
-                        <div class="skill-head">
-                            <h4 class="skill-title">Frontend</h4>
-                            <span class="skill-count"></span>
-                        </div>
-                        <p class="skill-lead">Interfaces that feel as good as they look, from a Figma frame to a responsive, working page.</p>
-                        <ul class="skill-chips">
-                            <li>HTML</li>
-                            <li>CSS</li>
-                            <li>JavaScript</li>
-                            <li>TypeScript</li>
-                            <li>Bootstrap</li>
-                            <li>Tailwind</li>
-                            <li>Next.js</li>
-                            <li>React.js</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-panel" id="skill-data-analysis" role="tabpanel" aria-labelledby="tab-data-analysis" data-num="02">
-                        <div class="skill-head">
-                            <h4 class="skill-title">Data Analysis</h4>
-                            <span class="skill-count"></span>
-                        </div>
-                        <p class="skill-lead">Turning raw tables into clear answers: cleaning, modeling and visualizing data people can act on.</p>
-                        <ul class="skill-chips">
-                            <li>Excel</li>
-                            <li>Power BI</li>
-                            <li>SQL (MySQL, SSMS)</li>
-                            <li>Python (NumPy, Pandas, Matplotlib, Seaborn)</li>
-                            <li>Power Query</li>
-                            <li>Data cleaning</li>
-                            <li>Data visualization</li>
-                        </ul>
-                    </article>
-
-                    <!-- Data Science (hidden for now)
-                    <article class="skill-panel" id="skill-data-science" role="tabpanel" aria-labelledby="tab-data-science" data-num="03">
-                        <div class="skill-head">
-                            <h4 class="skill-title">Data Science</h4>
-                            <span>In progress</span>
-                        </div>
-                        <p class="skill-lead">The next step: using statistics and machine learning to predict, not just describe.</p>
-                        <ul class="skill-chips">
-                            <li>Statistics</li>
-                            <li>Probability</li>
-                            <li>Linear algebra</li>
-                            <li>Machine learning</li>
-                        </ul>
-                    </article> -->
-
-                    <article class="skill-panel" id="skill-languages" role="tabpanel" aria-labelledby="tab-languages" data-num="03">
-                        <div class="skill-head">
-                            <h4 class="skill-title">Languages</h4>
-                            <span class="skill-count"></span>
-                        </div>
-                        <p class="skill-lead">From low-level foundations in C++ to JavaScript for the web and Python for data.</p>
-                        <ul class="skill-chips">
-                            <li>JavaScript</li>
-                            <li>Python</li>
-                            <li>Java</li>
-                            <li>C++</li>
-                            <li>C#</li>
-                        </ul>
-                    </article>
-
-                    <article class="skill-panel" id="skill-tools" role="tabpanel" aria-labelledby="tab-tools" data-num="04">
-                        <div class="skill-head">
-                            <h4 class="skill-title">General Tools</h4>
-                            <span class="skill-count"></span>
-                        </div>
-                        <p class="skill-lead">The everyday kit behind every project: designing, versioning and experimenting.</p>
-                        <ul class="skill-chips">
-                            <li>Git/GitHub</li>
-                            <li>Figma</li>
-                            <li>Jupyter Notebook</li>
-                            <li>Kaggle</li>
-                        </ul>
-                    </article>
+    <!-- Skills: each tab opens the panel named in its aria-controls -->
+    <section id="skills" class="skills">
+        <div class="skills-content">
+            <aside class="skills-menu">
+                <div>
+                    <span class="section-label">02 / Skills</span>
+                    <h3 class="section-title">Skills</h3>
                 </div>
+
+                <div class="skill-tabs" role="tablist" aria-label="Skill categories">
+                    <button class="skill-tab" role="tab" id="tab-data-analysis" aria-controls="skill-data-analysis" aria-selected="true">
+                        <span class="skill-tab-num">01</span> Data Analysis
+                    </button>
+                    <button class="skill-tab" role="tab" id="tab-frontend" aria-controls="skill-frontend" aria-selected="false">
+                        <span class="skill-tab-num">02</span> Frontend
+                    </button>
+                    <!-- Data Science (hidden for now)
+                    <button class="skill-tab" role="tab" id="tab-data-science" aria-controls="skill-data-science" aria-selected="false">
+                        <span class="skill-tab-num">03</span> Data Science
+                    </button>
+                    -->
+                    <button class="skill-tab" role="tab" id="tab-languages" aria-controls="skill-languages" aria-selected="false">
+                        <span class="skill-tab-num">03</span> Languages
+                    </button>
+                    <button class="skill-tab" role="tab" id="tab-tools" aria-controls="skill-tools" aria-selected="false">
+                        <span class="skill-tab-num">04</span> General Tools
+                    </button>
+                </div>
+            </aside>
+
+            <div class="skill-panels">
+                <article class="skill-panel is-active" id="skill-data-analysis" role="tabpanel" aria-labelledby="tab-data-analysis" data-num="01">
+                    <div class="skill-head">
+                        <h4 class="skill-title">Data Analysis</h4>
+                        <span class="skill-count"></span>
+                    </div>
+
+                    <p class="skill-lead">Turning raw tables into clear answers: cleaning, modeling and visualizing data people can act on.</p>
+
+                    <ul class="skill-chips">
+                        <li>Excel</li>
+                        <li>Power BI</li>
+                        <li>SQL (MySQL, SSMS)</li>
+                        <li>Python (NumPy, Pandas, Matplotlib, Seaborn)</li>
+                        <li>Power Query</li>
+                        <li>Data cleaning</li>
+                        <li>Data visualization</li>
+                    </ul>
+                </article>
+
+                <article class="skill-panel" id="skill-frontend" role="tabpanel" aria-labelledby="tab-frontend" data-num="02">
+                    <div class="skill-head">
+                        <h4 class="skill-title">Frontend</h4>
+                        <span class="skill-count"></span>
+                    </div>
+
+                    <p class="skill-lead">Interfaces that feel as good as they look, from a Figma frame to a responsive, working page.</p>
+
+                    <ul class="skill-chips">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>TypeScript</li>
+                        <li>Bootstrap</li>
+                        <li>Tailwind</li>
+                        <li>Next.js</li>
+                        <li>React.js</li>
+                    </ul>
+                </article>
+
+                <!-- Data Science (hidden for now)
+                <article class="skill-panel" id="skill-data-science" role="tabpanel" aria-labelledby="tab-data-science" data-num="03">
+                    <div class="skill-head">
+                        <h4 class="skill-title">Data Science</h4>
+                        <span>In progress</span>
+                    </div>
+
+                    <p class="skill-lead">The next step: using statistics and machine learning to predict, not just describe.</p>
+
+                    <ul class="skill-chips">
+                        <li>Statistics</li>
+                        <li>Probability</li>
+                        <li>Linear algebra</li>
+                        <li>Machine learning</li>
+                    </ul>
+                </article>
+                -->
+
+                <article class="skill-panel" id="skill-languages" role="tabpanel" aria-labelledby="tab-languages" data-num="03">
+                    <div class="skill-head">
+                        <h4 class="skill-title">Languages</h4>
+                        <span class="skill-count"></span>
+                    </div>
+
+                    <p class="skill-lead">From low-level foundations in C++ to JavaScript for the web and Python for data.</p>
+
+                    <ul class="skill-chips">
+                        <li>JavaScript</li>
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C++</li>
+                        <li>C#</li>
+                    </ul>
+                </article>
+
+                <article class="skill-panel" id="skill-tools" role="tabpanel" aria-labelledby="tab-tools" data-num="04">
+                    <div class="skill-head">
+                        <h4 class="skill-title">General Tools</h4>
+                        <span class="skill-count"></span>
+                    </div>
+
+                    <p class="skill-lead">The everyday kit behind every project: designing, versioning and experimenting.</p>
+
+                    <ul class="skill-chips">
+                        <li>Git/GitHub</li>
+                        <li>Figma</li>
+                        <li>Jupyter Notebook</li>
+                        <li>Kaggle</li>
+                    </ul>
+                </article>
             </div>
         </div>
     </section>
 
-
-<section id="projects" class="mt-32 mobile:mt-24" aria-labelledby="projects-title">
-    <div class="flex flex-wrap items-end justify-between gap-6 w-(--content-width) mx-auto">
-        <div>
-            <span class="text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">03 / Projects</span>
-            <h3 id="projects-title" class="m-0 mt-2 font-heading leading-none text-main text-[clamp(2rem,4vw,3.4rem)]">Selected work</h3>
-        </div>
-        <p class="m-0 max-w-[26rem] text-[rgba(241,241,241,0.7)] text-[0.95rem] leading-[1.6]">Selection of my best projects in frontend and data.</p>
-    </div>
-
-    <div id="projects-carousel" aria-label="Selected projects"
-         class="[counter-reset:project] grid grid-flow-col auto-cols-(--project-width) gap-[clamp(1rem,2vw,1.75rem)]
-                w-full box-border ml-[calc(50%-50dvw)] pt-10 px-[max(1.25rem,calc((100dvw-85rem)/2))] pb-18
-                overflow-x-auto snap-x snap-mandatory scroll-smooth
-                [scrollbar-width:none] [&::-webkit-scrollbar]:hidden mask-fade-x
-                mobile:pb-16 motion-reduce:scroll-auto">
-
-        <article class="project" id="project-linkup">
-            <img class="project-cover" src="./assets/linkup.webp" alt="Preview of the LinkUp social media website">
-            <div class="project-meta">
-                <span class="project-kicker">01 / Frontend</span>
-                <h2 class="project-title">LinkUp</h2>
-                <p class="project-desc">Built LinkUp, a Social Media App with React &amp; Tailwind CSS.</p>
-                <ul class="project-tags"><li>React</li><li>Tailwind</li></ul>
-                <div class="project-actions">
-                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Social-media-project.git">Code <svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                </div>
-            </div>
-        </article>
-
-        <article class="project" id="project-weather">
-            <img class="project-cover" src="./assets/weather-app.webp" alt="Preview of the Weather App">
-            <div class="project-meta">
-                <span class="project-kicker">02 / Frontend</span>
-                <h2 class="project-title">Weather App</h2>
-                <p class="project-desc">Built a weather application using React, Tailwind CSS, and the Open-Meteo API.</p>
-                <ul class="project-tags"><li>React</li><li>Tailwind</li><li>Open-Meteo API</li></ul>
-                <div class="project-actions">
-                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Weather-App.git">Code <svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                </div>
-            </div>
-        </article>
-
-        <article class="project" id="project-olist">
-            <img class="project-cover" src="./assets/olist-dashboard.webp" alt="Preview of the Olist e-commerce dashboard">
-            <div class="project-meta">
-                <span class="project-kicker">03 / Data Analysis</span>
-                <h2 class="project-title">Olist E-commerce</h2>
-                <p class="project-desc">Analyzed the Olist E-commerce dataset using Python, SQL, and Power BI to gain insights into customer behavior, sales trends, and product performance.</p>
-                <ul class="project-tags"><li>Python</li><li>SQL</li><li>Power BI</li></ul>
-                <div class="project-actions">
-                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Olist-Analysis.git">Code <svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-                </div>
-            </div>
-        </article>
-
-    </div>
-</section>
-
-
-    <!-- Footer / Contact -->
-    <footer id="contact" class="w-(--content-width) mx-auto mt-(--section-gap) mb-[clamp(2rem,6vw,4rem)]">
-        <div class="contact-card spot-card reveal grid grid-cols-[1.4fr_1fr] gap-12 p-[clamp(1.75rem,4vw,3rem)] mobile:grid-cols-1 mobile:gap-8">
+    <!-- Projects: three highlights. The full list is in projects.html -->
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+        <div class="projects-header">
             <div>
-                <span class="text-accent-bg text-[0.72rem] font-bold tracking-[0.18em] uppercase">04 / Contact</span>
-                <h2 class="m-0 mt-3 font-heading leading-[1.05] text-main text-[clamp(2rem,4vw,3.4rem)]">Wanna Say Hello?</h2>
-                <p class="m-0 mt-6 max-w-[28rem] text-[rgba(241,241,241,0.7)] text-[1rem] leading-[1.65]">Have a project, a role or a question in mind? Send me a note and I'll get back to you.</p>
+                <span class="section-label">03 / Projects</span>
+                <h3 id="projects-title" class="section-title">Selected work</h3>
+            </div>
+            <p>Selection of my best data analysis projects.</p>
+        </div>
+
+        <div class="projects-carousel" aria-label="Selected projects">
+            <article class="project" id="project-nyc-taxi">
+                <img class="project-cover" src="./assets/nyc-taxi-dashboard.webp" alt="Preview of the NYC yellow taxi dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">01 / Data Analysis</span>
+                    <h2 class="project-title">NYC Yellow Taxi</h2>
+                    <p class="project-desc">Compared 6.4M taxi trips before and after New York's congestion toll began.</p>
+
+                    <ul class="project-tags">
+                        <li>SQL Server</li>
+                        <li>Python</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/NYC-Taxi-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-bank">
+                <img class="project-cover" src="./assets/bank-dashboard.webp" alt="Preview of the bank analysis dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">02 / Data Analysis</span>
+                    <h2 class="project-title">Bank Analysis</h2>
+                    <p class="project-desc">Analyzed deposits, loans, and customers of a synthetic bank in a 7-page dashboard.</p>
+
+                    <ul class="project-tags">
+                        <li>SQL Server</li>
+                        <li>Power Query</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Bank-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-olist">
+                <img class="project-cover" src="./assets/olist-dashboard.webp" alt="Preview of the Olist e-commerce dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">03 / Data Analysis</span>
+                    <h2 class="project-title">Olist E-commerce</h2>
+                    <p class="project-desc">Analyzed the Olist E-commerce dataset using Python, SQL, and Power BI to gain insights into customer behavior, sales trends, and product performance.</p>
+
+                    <ul class="project-tags">
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Olist-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="flex justify-center mt-12">
+            <a class="btn-flood" href="projects.html">
+                <span class="btn-label">See all projects</span>
+                <span class="icon icon-arrow"></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact" class="contact">
+        <div class="contact-card spot-card reveal">
+            <div>
+                <span class="section-label">04 / Contact</span>
+                <h2 class="section-title">Wanna Say Hello?</h2>
+                <p class="contact-lead">Have a project, a role or a question in mind? Send me a note and I'll get back to you.</p>
+
                 <div class="flex flex-wrap items-center gap-3 mt-10">
                     <a class="btn btn-primary" href="mailto:aliadel223dw@gmail.com">aliadel223dw@gmail.com</a>
                     <button type="button" class="btn" data-copy="aliadel223dw@gmail.com">
-                        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span class="icon icon-copy"></span>
                         <span data-copy-label>Copy email</span>
                     </button>
                 </div>
             </div>
-            <ul class="contact-links self-end" aria-label="Elsewhere">
-                <li><a href="https://github.com/ali-abdelmotagally" target="_blank" rel="noopener"><span>GitHub</span><svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
-                <li><a href="https://www.linkedin.com/in/ali-adel-5a65b4214/" target="_blank" rel="noopener"><span>LinkedIn</span><svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
-                <li><a href="tel:+201064039702"><span>+20 106 403 9702</span><svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
-                <li><a href="./assets/cv.pdf" download><span>Download CV</span><svg class="btn-icon btn-icon-turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+
+            <ul class="contact-links" aria-label="Elsewhere">
+                <li>
+                    <a href="https://github.com/ali-abdelmotagally" target="_blank" rel="noopener">
+                        GitHub <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/ali-adel-5a65b4214/" target="_blank" rel="noopener">
+                        LinkedIn <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="tel:+201064039702">
+                        +20 106 403 9702 <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./assets/cv.pdf" download>
+                        Download CV <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
             </ul>
         </div>
     </footer>
-
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
     <script src="script.js"></script>

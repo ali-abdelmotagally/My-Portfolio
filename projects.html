@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All projects | Ali Adel</title>
+    <meta name="description" content="Data analysis and frontend projects by Ali Adel, with tools used and source code.">
+    <link rel="icon" href="AAA.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;700&display=swap">
+
+    <link rel="stylesheet" href="output.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.css">
+</head>
+<body class="projects-page">
+
+    <!-- Menu -->
+    <header class="nav">
+        <div class="nav-logo">
+            <a href="index.html">AAA</a>
+        </div>
+
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </header>
+
+    <!-- All projects -->
+    <main>
+        <a class="back-link" href="index.html">
+            <span class="icon icon-back"></span> Back to home
+        </a>
+        <h1 class="page-title">All projects</h1>
+        <p class="page-lead">Everything I've built, across data and frontend.</p>
+
+        <!-- script.js adds one button here for each project-category found below -->
+        <div id="project-filters" class="flex flex-wrap gap-2 mt-8" role="group" aria-label="Filter projects by skill"></div>
+
+        <!-- To add a project, copy one <article> and change its content -->
+        <div class="projects-grid">
+            <article class="project" id="project-nyc-taxi">
+                <img class="project-cover" src="./assets/nyc-taxi-dashboard.webp" alt="Preview of the NYC yellow taxi dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">Data Analysis</span>
+                    <h2 class="project-title">NYC Yellow Taxi</h2>
+                    <p class="project-desc">Compared 6.4M taxi trips before and after New York's congestion toll began.</p>
+
+                    <ul class="project-tags">
+                        <li>SQL Server</li>
+                        <li>Python</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/NYC-Taxi-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-bank">
+                <img class="project-cover" src="./assets/bank-dashboard.webp" alt="Preview of the bank analysis dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">Data Analysis</span>
+                    <h2 class="project-title">Bank Analysis</h2>
+                    <p class="project-desc">Analyzed deposits, loans, and customers of a synthetic bank in a 7-page dashboard.</p>
+
+                    <ul class="project-tags">
+                        <li>SQL Server</li>
+                        <li>Power Query</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Bank-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-olist">
+                <img class="project-cover" src="./assets/olist-dashboard.webp" alt="Preview of the Olist e-commerce dashboard">
+
+                <div class="project-meta">
+                    <span class="project-category">Data Analysis</span>
+                    <h2 class="project-title">Olist E-commerce</h2>
+                    <p class="project-desc">Analyzed the Olist E-commerce dataset using Python, SQL, and Power BI to gain insights into customer behavior, sales trends, and product performance.</p>
+
+                    <ul class="project-tags">
+                        <li>Python</li>
+                        <li>SQL</li>
+                        <li>Power BI</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Olist-Analysis.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-linkup">
+                <img class="project-cover" src="./assets/linkup.webp" alt="Preview of the LinkUp social media website">
+
+                <div class="project-meta">
+                    <span class="project-category">Frontend</span>
+                    <h2 class="project-title">LinkUp</h2>
+                    <p class="project-desc">Built LinkUp, a Social Media App with React &amp; Tailwind CSS.</p>
+
+                    <ul class="project-tags">
+                        <li>React</li>
+                        <li>Tailwind</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Social-media-project.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="project" id="project-weather">
+                <img class="project-cover" src="./assets/weather-app.webp" alt="Preview of the Weather App">
+
+                <div class="project-meta">
+                    <span class="project-category">Frontend</span>
+                    <h2 class="project-title">Weather App</h2>
+                    <p class="project-desc">Built a weather application using React, Tailwind CSS, and the Open-Meteo API.</p>
+
+                    <ul class="project-tags">
+                        <li>React</li>
+                        <li>Tailwind</li>
+                        <li>Open-Meteo API</li>
+                    </ul>
+
+                    <a class="project-btn" href="https://github.com/ali-abdelmotagally/Weather-App.git">
+                        Code <span class="icon icon-arrow"></span>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Contact -->
+    <footer id="contact" class="contact">
+        <div class="contact-card spot-card reveal">
+            <div>
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Wanna Say Hello?</h2>
+                <p class="contact-lead">Have a project, a role or a question in mind? Send me a note and I'll get back to you.</p>
+
+                <div class="flex flex-wrap items-center gap-3 mt-10">
+                    <a class="btn btn-primary" href="mailto:aliadel223dw@gmail.com">aliadel223dw@gmail.com</a>
+                    <button type="button" class="btn" data-copy="aliadel223dw@gmail.com">
+                        <span class="icon icon-copy"></span>
+                        <span data-copy-label>Copy email</span>
+                    </button>
+                </div>
+            </div>
+
+            <ul class="contact-links" aria-label="Elsewhere">
+                <li>
+                    <a href="https://github.com/ali-abdelmotagally" target="_blank" rel="noopener">
+                        GitHub <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/ali-adel-5a65b4214/" target="_blank" rel="noopener">
+                        LinkedIn <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="tel:+201064039702">
+                        +20 106 403 9702 <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./assets/cv.pdf" download>
+                        Download CV <span class="icon icon-arrow"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

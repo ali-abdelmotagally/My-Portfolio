@@ -1,0 +1,221 @@
+/* Top menu. On phones the links hide behind the menu button; script.js adds .menu-open */
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: var(--nav-height);
+    padding-right: 1rem;
+    background: rgb(20 20 20 / 25%);
+    backdrop-filter: blur(20px) saturate(140%);
+
+    @variant mobile {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-right: 0;
+    }
+}
+
+/* Logo */
+
+.nav-logo {
+    a {
+        display: inline-block;
+        margin-left: 0.5rem;
+        color: var(--color-main);
+        font-family: var(--font-heading);
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -16px;
+        text-decoration: none;
+        transition: color 0.3s ease-in-out;
+
+        &:hover {
+            color: var(--color-hover);
+        }
+    }
+
+    @variant mobile {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: var(--nav-height);
+
+        a {
+            padding-right: 20px;
+        }
+
+        .menu-open & {
+            width: 90%;
+            border-bottom: 1px solid var(--color-main);
+        }
+    }
+}
+
+/* Links */
+
+.nav-links {
+    ul {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        margin: 0 12px;
+    }
+
+    a {
+        position: relative;
+        color: var(--color-main);
+        font-size: 1.12rem;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: color 0.3s ease-in-out;
+
+        /* Underline that grows on hover */
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.35rem;
+            width: 100%;
+            height: 2px;
+            background: var(--color-hover);
+            scale: 0 1;
+            transition: scale 0.3s ease-in-out;
+        }
+
+        &:hover {
+            color: var(--color-hover);
+        }
+
+        &:hover::after {
+            scale: 1 1;
+        }
+    }
+
+    @variant mobile {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: calc(100dvh - var(--nav-height));
+        padding-top: 1rem;
+        background: rgb(20 20 20 / 98%);
+
+        ul {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 0;
+        }
+
+        a {
+            font-size: 40px;
+        }
+
+        .menu-open & {
+            display: block;
+        }
+    }
+}
+
+/* Menu button (phones only) */
+
+.menu-btn {
+    display: none;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-main);
+    cursor: pointer;
+
+    @variant mobile {
+        position: absolute;
+        top: 0;
+        right: 1.25rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 2.75rem;
+        height: var(--nav-height);
+    }
+}
+
+/* Three lines that turn into an X: they meet in the middle, then rotate */
+
+.menu-icon {
+    --line-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+    position: relative;
+    display: block;
+    width: 1.5rem;
+    height: 1.125rem;
+
+    span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition:
+            translate 0.25s var(--line-ease) 0.2s,
+            rotate 0.25s var(--line-ease),
+            opacity 0.15s 0.2s,
+            scale 0.25s 0.15s;
+    }
+
+    span:nth-child(1) {
+        top: 0;
+    }
+
+    span:nth-child(2) {
+        top: calc(50% - 1px);
+    }
+
+    span:nth-child(3) {
+        bottom: 0;
+    }
+
+    .menu-open & {
+        span {
+            transition:
+                translate 0.25s var(--line-ease),
+                rotate 0.25s var(--line-ease) 0.2s,
+                opacity 0.15s 0.1s,
+                scale 0.25s;
+        }
+
+        span:nth-child(1) {
+            translate: 0 calc(0.5625rem - 1px);
+            rotate: 45deg;
+        }
+
+        span:nth-child(2) {
+            opacity: 0;
+            scale: 0 1;
+        }
+
+        span:nth-child(3) {
+            translate: 0 calc(1px - 0.5625rem);
+            rotate: -45deg;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-icon span {
+        transition: none;
+    }
+}

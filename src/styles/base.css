@@ -1,0 +1,74 @@
+/* Page defaults, section headings, and the fade-in on scroll */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 1rem);
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-dark);
+    font-family: var(--font-text);
+}
+
+/* Section headings */
+
+.section-label {
+    color: var(--color-accent-bg);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 0.5rem 0 0;
+    color: var(--color-main);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1;
+}
+
+/* Fade-in on scroll: script.js adds .is-in, and sets --delay so neighbors follow each other */
+
+.reveal {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition:
+        opacity 0.8s var(--ease-smooth) var(--delay, 0s),
+        translate 0.8s var(--ease-smooth) var(--delay, 0s);
+
+    &.is-in {
+        opacity: 1;
+        translate: 0;
+    }
+}
+
+/* Same idea, but the text slides up from behind an edge */
+
+.reveal-mask {
+    padding-bottom: 0.08em;
+    overflow: hidden;
+
+    > span {
+        display: inline-block;
+        translate: 0 110%;
+        transition: translate 1s var(--ease-smooth) var(--delay, 0s);
+    }
+
+    &.is-in > span {
+        translate: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-mask > span {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}

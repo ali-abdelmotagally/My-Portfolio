@@ -1,0 +1,380 @@
+/* Projects: the section on the home page, the cards, and the All projects page */
+
+.projects {
+    margin-top: 8rem;
+
+    @variant mobile {
+        margin-top: 6rem;
+    }
+}
+
+.projects-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    width: var(--content-width);
+    margin: 0 auto;
+
+    p {
+        max-width: 26rem;
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+}
+
+/* ---------- Project card ---------- */
+
+.project {
+    position: relative;
+    isolation: isolate;
+    height: clamp(25rem, 58vh, 38rem);
+    overflow: hidden;
+    border: 1px solid rgb(234 223 200 / 35%);
+    border-radius: 1.5rem;
+    background: #181716;
+    box-shadow:
+        0 1rem 2rem rgb(0 0 0 / 25%),
+        0 2rem 5rem rgb(0 0 0 / 20%),
+        inset 0 1px rgb(255 255 255 / 15%);
+    transition:
+        transform 0.45s var(--ease-smooth),
+        border-color 0.45s,
+        box-shadow 0.45s;
+
+    /* Warm glow in the bottom corner */
+    &::after {
+        content: "";
+        position: absolute;
+        right: -6rem;
+        bottom: -7rem;
+        z-index: 1;
+        width: 18rem;
+        height: 18rem;
+        background: radial-gradient(circle, rgb(214 166 90 / 30%), transparent 68%);
+        filter: blur(1.2rem);
+        pointer-events: none;
+    }
+
+    &:hover {
+        border-color: rgb(234 223 200 / 75%);
+        box-shadow:
+            0 1.5rem 2.5rem rgb(0 0 0 / 32%),
+            0 3rem 6rem rgb(0 0 0 / 28%),
+            inset 0 1px rgb(255 255 255 / 22%);
+        transform: translateY(-0.6rem) rotateX(1deg) rotateY(-1deg);
+    }
+
+    @variant mobile {
+        height: 31rem;
+    }
+}
+
+.project-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: saturate(0.82) contrast(0.95);
+    scale: 1.01;
+    transition:
+        scale 0.8s var(--ease-smooth),
+        filter 0.8s;
+
+    .project:hover &,
+    .project:focus-within & {
+        filter: saturate(1) contrast(1.05);
+        scale: 1.06;
+    }
+}
+
+/* Text over a dark fade, so it stays readable on any cover */
+.project-meta {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    padding: 9rem 1.5rem 1.5rem;
+    background: linear-gradient(
+        transparent 0%,
+        rgb(18 18 18 / 55%) 28%,
+        rgb(18 18 18 / 92%) 55%,
+        rgb(18 18 18 / 98%) 100%
+    );
+
+    @variant mobile {
+        padding: 7rem 1.1rem 1.1rem;
+    }
+}
+
+.project-category {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--color-accent-bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.project-title {
+    margin: 0 0 0.6rem;
+    color: var(--color-main);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    line-height: 1;
+}
+
+.project-desc {
+    margin: 0 0 1rem;
+    color: rgb(241 241 241 / 78%);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.3rem 0.65rem;
+        border: 1px solid rgb(234 223 200 / 30%);
+        border-radius: 999px;
+        color: var(--color-accent-bg);
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+    }
+}
+
+/* ---------- Carousel (home page) ---------- */
+
+/* The arrows and dots are made by the browser: ::scroll-button and ::scroll-marker */
+
+.projects-carousel {
+    --edge-fade: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+
+    anchor-name: --carousel;
+    box-sizing: border-box;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(19rem, 34vw, 30rem);
+    gap: clamp(1rem, 2vw, 1.75rem);
+    width: 100%;
+    margin-left: calc(50% - 50dvw);
+    padding: 2.5rem max(1.25rem, calc((100dvw - 85rem) / 2)) 4.5rem;
+    overflow-x: auto;
+    mask-image: var(--edge-fade);
+    counter-reset: project;
+    scroll-behavior: smooth;
+    scroll-marker-group: after;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @variant mobile {
+        grid-auto-columns: 82vw;
+        padding-bottom: 4rem;
+    }
+
+    .project {
+        counter-increment: project;
+        scroll-snap-align: center;
+    }
+
+    /* Number badge in the corner of each card */
+    .project::before {
+        content: counter(project, decimal-leading-zero);
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        z-index: 3;
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border: 1px solid var(--color-outline);
+        border-radius: 50%;
+        background: rgb(18 18 18 / 65%);
+        color: var(--color-accent-bg);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        backdrop-filter: blur(12px);
+    }
+
+    /* Long descriptions stop after three lines */
+    .project-desc {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+    }
+}
+
+/* Arrows */
+
+.projects-carousel::scroll-button(left),
+.projects-carousel::scroll-button(right) {
+    position: absolute;
+    position-anchor: --carousel;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-outline);
+    border-radius: 50%;
+    background: rgb(18 18 18 / 78%);
+    color: var(--color-accent-bg);
+    font-family: Arial, sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.projects-carousel::scroll-button(left) {
+    content: "‹" / "Previous project";
+    position-area: left;
+    transform: translateX(1.5rem);
+}
+
+.projects-carousel::scroll-button(right) {
+    content: "›" / "Next project";
+    position-area: right;
+    transform: translateX(-1.5rem);
+}
+
+.projects-carousel::scroll-button(left):hover,
+.projects-carousel::scroll-button(right):hover {
+    border-color: var(--color-accent-bg);
+    background: var(--color-accent);
+    transform: scale(1.08);
+}
+
+.projects-carousel::scroll-button(left):disabled,
+.projects-carousel::scroll-button(right):disabled {
+    cursor: default;
+    opacity: 0.3;
+}
+
+@variant mobile {
+    .projects-carousel::scroll-button(left),
+    .projects-carousel::scroll-button(right) {
+        width: 2.6rem;
+        font-size: 1.6rem;
+    }
+
+    .projects-carousel::scroll-button(left) {
+        transform: translateX(0.4rem);
+    }
+
+    .projects-carousel::scroll-button(right) {
+        transform: translateX(-0.4rem);
+    }
+}
+
+/* Dots */
+
+.projects-carousel::scroll-marker-group {
+    position: absolute;
+    position-anchor: --carousel;
+    position-area: bottom;
+    display: flex;
+    gap: 0.45rem;
+    margin: 0;
+}
+
+.projects-carousel > .project::scroll-marker {
+    content: "";
+    width: 0.55rem;
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(234 223 200 / 30%);
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.projects-carousel > .project::scroll-marker:target-current {
+    background: var(--color-accent-bg);
+}
+
+/* ---------- All projects page (projects.html) ---------- */
+
+.projects-page {
+    --content-width: min(90%, 85rem);
+
+    main {
+        width: var(--content-width);
+        margin: 0 auto;
+        padding-top: 3rem;
+
+        @variant mobile {
+            padding-top: 2rem;
+        }
+    }
+}
+
+.page-title {
+    margin: 1.5rem 0 0;
+    color: var(--color-main);
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+.page-lead {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+    margin-top: 2rem;
+
+    .project {
+        height: 30rem;
+    }
+
+    @media (width < 1100px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @variant mobile {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-carousel {
+        scroll-behavior: auto;
+    }
+
+    .project,
+    .project-cover {
+        transition: none;
+    }
+
+    .project:hover {
+        transform: none;
+    }
+}

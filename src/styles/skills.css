@@ -1,0 +1,330 @@
+/* Skills: tabs on the left, the selected group on the right */
+
+.skills {
+    margin-top: var(--section-gap);
+    padding: 1.5rem 0;
+
+    @variant mobile {
+        padding: 0.75rem 0;
+
+        .section-title {
+            font-size: 1.8rem;
+        }
+    }
+}
+
+.skills-content {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.75fr) 2fr;
+    width: var(--content-width);
+    min-height: 32rem;
+    margin: 0 auto;
+
+    @variant mobile {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 0;
+    }
+}
+
+.skills-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: var(--card-padding) var(--card-padding) var(--card-padding) 0;
+
+    @variant mobile {
+        gap: 0.75rem;
+        padding-right: 0;
+    }
+}
+
+/* Tabs: a list with underlines, or a row of pills on phones */
+
+.skill-tabs {
+    display: flex;
+    flex-direction: column;
+    scrollbar-width: none;
+
+    @variant mobile {
+        flex-direction: row;
+        gap: 0.5rem;
+        margin: 0 calc(var(--card-padding) * -1);
+        padding: 0 var(--card-padding);
+        overflow-x: auto;
+    }
+}
+
+.skill-tab {
+    all: unset;
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.7rem 0 0.8rem;
+    color: rgb(241 241 241 / 65%);
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.35s;
+
+    /* Thin underline, and the beige one that grows over it when selected */
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 1px;
+        background: rgb(234 223 200 / 15%);
+    }
+
+    &::after {
+        background: var(--color-accent-bg);
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale 0.45s var(--ease-smooth);
+    }
+
+    &:hover {
+        color: var(--color-main);
+    }
+
+    &:focus-visible {
+        border-radius: 4px;
+        outline: 2px solid var(--color-accent-bg);
+        outline-offset: 4px;
+    }
+
+    &[aria-selected="true"] {
+        color: var(--color-main);
+
+        &::after {
+            scale: 1 1;
+        }
+    }
+
+    @variant mobile {
+        flex: none;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid rgb(234 223 200 / 20%);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+
+        &[aria-selected="true"] {
+            border-color: var(--color-accent-bg);
+            background: var(--color-accent-bg);
+            color: var(--color-dark);
+        }
+    }
+}
+
+.skill-tab-num {
+    font-family: var(--font-text);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+
+    @variant mobile {
+        display: none;
+    }
+}
+
+/* Panels: all stacked in the same spot, and only the active one is visible */
+
+.skill-panels {
+    position: relative;
+    display: grid;
+    min-height: 0;
+    padding: var(--card-padding) 0 var(--card-padding) var(--card-padding);
+    overflow: hidden;
+
+    @variant mobile {
+        padding-left: 0;
+    }
+}
+
+.skill-panel {
+    --num-size: clamp(8rem, 16vw, 15rem);
+
+    position: relative;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: calc(var(--num-size) * 0.85); /* room for the big number */
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 2.5rem;
+    transition:
+        opacity 0.45s,
+        translate 0.6s var(--ease-smooth),
+        visibility 0s linear 0.6s;
+
+    /* Big outlined number. Its text comes from data-num in the HTML */
+    &::after {
+        content: attr(data-num);
+        position: absolute;
+        right: -0.04em;
+        bottom: -0.2em;
+        z-index: -1;
+        color: transparent;
+        font-family: var(--font-heading);
+        font-size: var(--num-size);
+        font-weight: 700;
+        line-height: 1;
+        pointer-events: none;
+        -webkit-text-stroke: 1.5px var(--color-tint);
+    }
+
+    &.is-before {
+        translate: 0 -2.5rem;
+    }
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        translate: 0;
+        transition-delay: 0s;
+    }
+
+    @variant mobile {
+        --num-size: 7rem;
+    }
+}
+
+.skill-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+.skill-title {
+    margin: 0;
+    color: var(--color-main);
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+    line-height: 1;
+
+    @variant mobile {
+        font-size: 1.7rem;
+    }
+}
+
+.skill-count {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgb(234 223 200 / 25%);
+    border-radius: 999px;
+    color: var(--color-accent-bg);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.skill-lead {
+    max-width: 34rem;
+    margin: 0.9rem 0 1.4rem;
+    color: var(--color-muted);
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    line-height: 1.55;
+
+    @variant mobile {
+        margin: 0.5rem 0 0.9rem;
+        font-size: 0.88rem;
+    }
+}
+
+/* Chips appear one after another: script.js numbers them with --i */
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 1rem;
+        border: 1px solid rgb(234 223 200 / 18%);
+        border-radius: 999px;
+        background: rgb(234 223 200 / 5%);
+        color: var(--color-main);
+        font-size: 0.92rem;
+        opacity: 0;
+        translate: 0 0.8rem;
+        transition:
+            opacity 0.45s,
+            translate 0.5s var(--ease-smooth),
+            background-color 0.3s,
+            border-color 0.3s;
+
+        /* Gold dot */
+        &::before {
+            content: "";
+            width: 0.4rem;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #c9a66b;
+        }
+
+        &:hover {
+            border-color: rgb(234 223 200 / 50%);
+            background: var(--color-tint);
+            color: var(--color-hover);
+        }
+
+        .is-active & {
+            --chip-delay: calc(var(--i, 0) * 45ms + 0.12s);
+
+            opacity: 1;
+            translate: 0;
+            transition-delay: var(--chip-delay), var(--chip-delay), 0s, 0s;
+        }
+
+        @variant mobile {
+            padding: 0.45rem 0.8rem;
+            font-size: 0.82rem;
+        }
+    }
+}
+
+/* Short screens, such as small laptops */
+
+@media (max-height: 760px) {
+    .skill-lead {
+        margin: 0.6rem 0 1rem;
+    }
+
+    .skill-chips li {
+        padding: 0.45rem 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-panel,
+    .skill-tab::after {
+        transition: none;
+    }
+
+    .skill-chips li {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
